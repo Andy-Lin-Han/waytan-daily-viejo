@@ -1,0 +1,1 @@
+# waytan-daily
