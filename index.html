@@ -97,7 +97,8 @@ tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#2b4585;border:1px solid #2b4585;margin-top:12px}
 .kp div{background:#10275c;padding:12px 14px}.kp .k{font-size:13px;color:#a9bbdc}.kp .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .exec{background:linear-gradient(135deg,#10275c 0%,#173a85 100%);border:0;border-top:5px solid var(--cy);color:#fff}.exec .sub{color:#d3def2}
-.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);margin-top:12px}
+.xg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);margin-top:12px}
+@media(max-width:1100px){.xg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.xg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xg div.c{background:rgba(16,39,92,.55);padding:14px 16px}.xg .k{font-size:13px;color:#d3def2}.xg .v{font-size:clamp(28px,3.4vw,40px);font-weight:700;color:var(--cy);line-height:1.1;font-variant-numeric:tabular-nums}.xg .d{font-size:13px;color:#a9bbdc}
 .t-GRANDE{background:var(--big)}.t-MEDIANO{background:var(--mid);color:#10275c}.t-CHICO{background:var(--sml)}
 details{margin-top:20px;color:var(--mute);font-size:14px}
