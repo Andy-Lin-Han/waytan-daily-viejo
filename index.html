@@ -2,7 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10275c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="万泰云仓 KPI">
 <title>万泰云仓 · KPIs de surtido diario</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0b1428);--panel:light-dark(#ffffff,#13203d);--ink:light-dark(#10275c,#e6ecf7);--mute:light-dark(#55627d,#9fb0cf);--line:light-dark(#cdd6e6,#2a3a5e);--acc:light-dark(#0b9fbd,#22c4e0);--cy:#1cc0de;--big:light-dark(#c8371e,#e0573d);--mid:light-dark(#d9a21b,#e3b33c);--sml:light-dark(#3d7a4a,#62a872);--ok:light-dark(#2f6b3c,#6fbf7f);--bad:light-dark(#b2301b,#ef6f57)}
@@ -18,7 +25,7 @@ h1,h2{margin:0;line-height:1.08;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i],g=(document.body.className.match(/l-(\w+)/)||[])[1],e=h&&g&&h.querySelector('.'+g);c.dataset.l=h?(e||h).textContent.trim():''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body class="l-es">
+<body class="l-es t-hoy">
 
 <style>
 .top{background:#10275c;color:#f2f6fc;padding:18px 0 0}
@@ -54,7 +61,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
         <label><span class="es">Día</span><span class="en">Day</span><span class="zh">日期</span> <select id="dia" aria-label="Día / Day / 日期"></select></label>
       </div>
     </div>
-    <div class="hero">
+    <div class="hero" data-g="hoy">
       <div>
         <h1 id="titular"></h1>
         <p id="lead"></p>
@@ -105,95 +112,130 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 footer{color:var(--mute);font-size:13px;padding:0 0 32px}
 </style>
+
+<style>
+.tabs{display:none}
+@media(max-width:700px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .top{padding-top:10px}
+  .bar{gap:10px;padding-bottom:10px}
+  .brand{gap:10px;font-size:15px}
+  .logo{height:46px;padding:3px 6px}
+  .ctl{width:100%;gap:8px}
+  .ctl label{display:flex;align-items:center;gap:6px;flex:1 1 40%;font-size:13px;color:#d3def2}
+  .ctl label select{flex:1;min-width:0;width:100%}
+  .seg{flex:1 1 100%}.seg button{flex:1}
+  .hero{padding:16px 0 18px;gap:14px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:15px}
+  .fig{padding:10px 12px}.fig .v{font-size:26px}
+  main{padding:14px 0 24px}
+  .grid{gap:12px}
+  .card{padding:16px}
+  .card h2{font-size:18px}
+  .xg .v{font-size:26px}
+  .row{margin:6px 0}
+  .t-hoy [data-g]:not([data-g=hoy]),.t-inv [data-g]:not([data-g=inv]),.t-det [data-g]:not([data-g=det]),.t-hist [data-g]:not([data-g=hist]){display:none}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#10275c;border-top:1px solid #2b4585;padding-bottom:env(safe-area-inset-bottom)}
+  .tabs button{background:transparent;border:0;color:#a9bbdc;font:inherit;font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+  .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabs button[aria-pressed=true]{color:#1cc0de;font-weight:700}
+  .tabs button:focus-visible{outline:2px solid #1cc0de;outline-offset:-4px}
+  footer{padding-bottom:12px}
+  .stack tr{padding-block:6px}.stack td{padding:1px 0!important;font-size:14px}
+  #sm tr:nth-child(n+9){display:none}
+  .ctl label>span{font-size:12px}
+}
+</style>
 <main>
   <div class="w grid">
-    <section class="card full exec">
+    <section data-g="hoy" class="card full exec">
       <h2><span class="es">Resumen ejecutivo</span><span class="en">Executive summary</span><span class="zh">管理总览</span></h2>
       <p class="sub" id="x-sub"></p>
       <div class="xg" id="x-kp"></div>
     </section>
-    <section class="card full alerts">
+    <section data-g="hoy" class="card full alerts">
       <h2><span class="es">Alertas del día</span><span class="en">Today's alerts</span><span class="zh">当日提醒</span></h2>
       <ul id="alertas"></ul>
     </section>
-    <section class="card">
+    <section data-g="hoy" class="card">
       <h2><span class="es">Carga por surtidor</span><span class="en">Workload by picker</span><span class="zh">拣货员工作量</span></h2>
       <p class="sub"><span class="es">José: chicos y luego medianos · Edgar: grandes · Encargado: órdenes múltiples. Ubicaciones = lugares distintos que tiene que visitar.</span><span class="en">José: small, then medium · Edgar: large · Supervisor: multi-item orders. Locations = distinct places to visit.</span><span class="zh">José：先小件后中件 · Edgar：大件 · 主管：多件订单。库位 = 需要去的不同库位数。</span></p>
       <div id="carga"></div>
     </section>
-    <section class="card">
+    <section data-g="hoy" class="card">
       <h2><span class="es">Piezas por día, por tamaño</span><span class="en">Units per day by size</span><span class="zh">每日件数（按尺寸）</span></h2>
       <p class="sub"><span class="es">El día elegido va marcado</span><span class="en">The selected day is outlined</span><span class="zh">所选日期带框标出</span></p>
       <div id="tamanos"></div>
       <div class="legend"><span><i class="sw" style="background:var(--big)"></i><span class="es">Grandes</span><span class="en">Large</span><span class="zh">大件</span></span><span><i class="sw" style="background:var(--mid)"></i><span class="es">Medianos</span><span class="en">Medium</span><span class="zh">中件</span></span><span><i class="sw" style="background:var(--sml)"></i><span class="es">Chicos</span><span class="en">Small</span><span class="zh">小件</span></span></div>
     </section>
-    <section class="card">
+    <section data-g="det" class="card">
       <h2><span class="es">Órdenes por canal</span><span class="en">Orders by channel</span><span class="zh">各渠道订单</span></h2>
       <p class="sub"><span class="es">Del día elegido</span><span class="en">For the selected day</span><span class="zh">所选日期</span></p>
       <div id="canales"></div>
     </section>
-    <section class="card">
+    <section data-g="det" class="card">
       <h2><span class="es">Piezas por zona del almacén</span><span class="en">Units by warehouse zone</span><span class="zh">各库区件数</span></h2>
       <p class="sub"><span class="es">Primera letra de la ubicación con Wait Out</span><span class="en">First letter of the Wait Out location</span><span class="zh">待出库库位的首字母</span></p>
       <div id="zonas"></div>
     </section>
-    <section class="card full">
+    <section data-g="inv" class="card full">
       <h2><span class="es">SKUs que se pueden acabar pronto</span><span class="en">SKUs that may run out soon</span><span class="zh">可能即将缺货的SKU</span></h2>
       <p class="sub"><span class="es">Días de inventario = piezas disponibles ÷ salida diaria promedio (hasta los últimos 7 días). Rojo: menos de 7 días · Amarillo: menos de 14.</span><span class="en">Days of stock = available units ÷ average daily outflow (up to the last 7 days). Red: under 7 days · Yellow: under 14.</span><span class="zh">库存天数 = 可用件数 ÷ 日均出库（最多近7天）。红色：少于7天 · 黄色：少于14天。</span></p>
       <div class="scroll"><table class="stack"><thead><tr><th>SKU</th><th><span class="es">Producto</span><span class="en">Product</span><span class="zh">产品</span></th><th class="n"><span class="es">Disponible</span><span class="en">Available</span><span class="zh">可用</span></th><th class="n"><span class="es">Salida diaria</span><span class="en">Daily outflow</span><span class="zh">日均出库</span></th><th class="n"><span class="es">Días de inventario</span><span class="en">Days of stock</span><span class="zh">库存天数</span></th><th class="n"><span class="es">Se acaba aprox.</span><span class="en">Runs out around</span><span class="zh">预计缺货日期</span></th></tr></thead><tbody id="inv"></tbody></table></div>
       <p class="sub" id="inv-nota" style="margin:10px 0 0"></p>
     </section>
-    <section class="card full">
+    <section data-g="det" class="card full">
       <h2><span class="es">Órdenes y piezas por cliente</span><span class="en">Orders and units by client</span><span class="zh">各客户订单和件数</span></h2>
       <p class="sub"><span class="es">Del día elegido, según el prefijo del número de orden</span><span class="en">For the selected day, by order number prefix</span><span class="zh">所选日期，按订单号前缀</span></p>
       <div id="clientes"></div>
     </section>
-    <section class="card full">
+    <section data-g="det" class="card full">
       <h2><span class="es">SKUs con más piezas del día</span><span class="en">Top SKUs of the day</span><span class="zh">当日件数最多的SKU</span></h2>
       <p class="sub" id="top-sub"></p>
       <div class="scroll"><table class="stack"><thead><tr><th>SKU</th><th><span class="es">Producto</span><span class="en">Product</span><span class="zh">产品</span></th><th><span class="es">Ubicación</span><span class="en">Location</span><span class="zh">库位</span></th><th><span class="es">Tamaño</span><span class="en">Size</span><span class="zh">尺寸</span></th><th class="n"><span class="es">Piezas</span><span class="en">Units</span><span class="zh">件数</span></th><th class="n"><span class="es">Peso kg</span><span class="en">Weight kg</span><span class="zh">重量 kg</span></th></tr></thead><tbody id="top"></tbody></table></div>
     </section>
-    <section class="card full">
+    <section data-g="inv" class="card full">
       <h2><span class="es">Almacenaje por cliente</span><span class="en">Storage by client</span><span class="zh">各客户仓储</span></h2>
       <p class="sub"><span class="es">Todo lo que cada cliente tiene en el almacén ese día (disponible + Wait Out + congelado). Base para cobrar almacenaje.</span><span class="en">Everything each client holds in the warehouse that day (available + Wait Out + frozen). Basis for storage billing.</span><span class="zh">各客户当天在仓库的全部库存（可用 + 待出库 + 冻结）。仓储收费依据。</span></p>
       <div class="scroll"><table class="stack"><thead><tr><th><span class="es">Cliente</span><span class="en">Client</span><span class="zh">客户</span></th><th class="n">SKUs</th><th class="n"><span class="es">Ubicaciones</span><span class="en">Locations</span><span class="zh">库位</span></th><th class="n"><span class="es">Piezas</span><span class="en">Units</span><span class="zh">件数</span></th><th class="n">m³</th><th class="n">kg</th><th class="n"><span class="es">Cambio m³</span><span class="en">m³ change</span><span class="zh">体积变化</span></th></tr></thead><tbody id="alm"></tbody></table></div>
     </section>
-    <section class="card full">
+    <section data-g="inv" class="card full">
       <h2><span class="es">Stock sin movimiento</span><span class="en">Stock with no movement</span><span class="zh">无动销库存</span></h2>
       <p class="sub" id="sm-sub"></p>
       <div class="scroll"><table class="stack"><thead><tr><th><span class="es">Cliente</span><span class="en">Client</span><span class="zh">客户</span></th><th>SKU</th><th><span class="es">Producto</span><span class="en">Product</span><span class="zh">产品</span></th><th><span class="es">Ubicaciones</span><span class="en">Locations</span><span class="zh">库位</span></th><th class="n"><span class="es">Piezas</span><span class="en">Units</span><span class="zh">件数</span></th><th class="n">m³</th></tr></thead><tbody id="sm"></tbody></table></div>
     </section>
-    <section class="card full">
+    <section data-g="hist" class="card full">
       <h2><span class="es">Resumen por semana</span><span class="en">Weekly summary</span><span class="zh">每周汇总</span></h2>
       <p class="sub"><span class="es">Semanas de lunes a domingo. El cambio compara el promedio diario contra la semana anterior.</span><span class="en">Weeks run Monday to Sunday. Change compares the daily average with the previous week.</span><span class="zh">每周为周一至周日。变化为日均值与上周相比。</span></p>
       <div class="scroll"><table class="stack"><thead><tr><th><span class="es">Semana</span><span class="en">Week</span><span class="zh">周</span></th><th class="n"><span class="es">Días</span><span class="en">Days</span><span class="zh">天数</span></th><th class="n"><span class="es">Órdenes</span><span class="en">Orders</span><span class="zh">订单</span></th><th class="n"><span class="es">Piezas</span><span class="en">Units</span><span class="zh">件数</span></th><th class="n"><span class="es">Peso kg</span><span class="en">Weight kg</span><span class="zh">重量 kg</span></th><th class="n"><span class="es">Piezas por día</span><span class="en">Units per day</span><span class="zh">日均件数</span></th><th class="n"><span class="es">Cambio</span><span class="en">Change</span><span class="zh">变化</span></th></tr></thead><tbody id="sem"></tbody></table></div>
     </section>
-    <section class="card full band">
+    <section data-g="hist" class="card full band">
       <h2><span class="es">Histórico de despachos</span><span class="en">Shipment history</span><span class="zh">发货历史</span></h2>
       <p class="sub" id="h-sub"></p>
       <div class="kp" id="h-kp"></div>
     </section>
-    <section class="card">
+    <section data-g="hist" class="card">
       <h2><span class="es">Órdenes despachadas por semana</span><span class="en">Orders shipped per week</span><span class="zh">每周发货订单</span></h2>
       <p class="sub"><span class="es">Semanas de lunes a domingo, por fecha de despacho</span><span class="en">Monday-to-Sunday weeks, by ship date</span><span class="zh">按发货日期，周一至周日</span></p>
       <div id="h-sem"></div>
     </section>
-    <section class="card">
+    <section data-g="hist" class="card">
       <h2><span class="es">Tiempo de despacho por semana</span><span class="en">Dispatch time per week</span><span class="zh">每周发货时效</span></h2>
       <p class="sub"><span class="es">Horas promedio desde que entra la orden hasta que sale, y % despachado en menos de 24 h</span><span class="en">Average hours from order entry to shipment, and % shipped within 24 h</span><span class="zh">从订单进入到发货的平均小时数，以及24小时内发货占比</span></p>
       <div id="h-lt"></div>
     </section>
-    <section class="card">
+    <section data-g="hist" class="card">
       <h2><span class="es">Estados de destino</span><span class="en">Destination states</span><span class="zh">目的地州</span></h2>
       <p class="sub"><span class="es">Los 12 estados con más órdenes, todo el histórico</span><span class="en">Top 12 states by orders, full history</span><span class="zh">订单最多的12个州（全部历史）</span></p>
       <div id="h-est"></div>
     </section>
-    <section class="card">
+    <section data-g="hist" class="card">
       <h2><span class="es">Hora de empaque</span><span class="en">Packing hour</span><span class="zh">打包时间</span></h2>
       <p class="sub"><span class="es">Órdenes empacadas por hora del día (hora de México), todo el histórico</span><span class="en">Orders packed by hour of day (Mexico time), full history</span><span class="zh">按小时打包的订单数（墨西哥时间，全部历史）</span></p>
       <div id="h-hora"></div>
     </section>
-    <section class="card full">
+    <section data-g="hist" class="card full">
       <h2><span class="es">Histórico por día</span><span class="en">Daily history</span><span class="zh">每日历史</span></h2>
       <p class="sub"><span class="es">Wait Out: piezas apartadas en el batch. Sin pedido: apartadas que no vienen en ninguna orden. Faltantes: pedidas sin Wait Out.</span><span class="en">Wait Out: units reserved in the batch. No order: reserved units not in any order. Missing: ordered units with no Wait Out.</span><span class="zh">待出库：批次中预留的件数。无订单：预留但不属于任何订单。缺少：已下单但没有待出库。</span></p>
       <div class="scroll"><table class="stack"><thead><tr><th><span class="es">Fecha</span><span class="en">Date</span><span class="zh">日期</span></th><th class="n"><span class="es">Órdenes</span><span class="en">Orders</span><span class="zh">订单</span></th><th class="n"><span class="es">Piezas</span><span class="en">Units</span><span class="zh">件数</span></th><th class="n"><span class="es">Peso kg</span><span class="en">Weight kg</span><span class="zh">重量 kg</span></th><th class="n"><span class="es">Múltiples</span><span class="en">Multi-item</span><span class="zh">多件订单</span></th><th class="n">Wait Out</th><th class="n"><span class="es">Sin pedido</span><span class="en">No order</span><span class="zh">无订单</span></th><th class="n"><span class="es">Faltantes</span><span class="en">Missing</span><span class="zh">缺少</span></th><th class="n"><span class="es">Órdenes &gt;10 kg</span><span class="en">Orders &gt;10 kg</span><span class="zh">&gt;10公斤订单</span></th></tr></thead><tbody id="hist"></tbody></table></div>
@@ -207,6 +249,13 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   </div>
 </main>
 <footer><div class="w" id="pie"></div></footer>
+<nav class="tabs" aria-label="Secciones">
+  <button type="button" data-t="hoy" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="es">Hoy</span><span class="en">Today</span><span class="zh">今日</span></button>
+  <button type="button" data-t="inv" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span class="es">Inventario</span><span class="en">Stock</span><span class="zh">库存</span></button>
+  <button type="button" data-t="det" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="es">Detalle</span><span class="en">Detail</span><span class="zh">明细</span></button>
+  <button type="button" data-t="hist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 3M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="es">Histórico</span><span class="en">History</span><span class="zh">历史</span></button>
+</nav>
+
 
 <script>
 {
@@ -222,7 +271,7 @@ const T = {
     h1:(d,o,p)=>`${d}：${o} 个订单，${p} 件`, ok:'待出库与订单完全一致。', sob:n=>`所有订单都有待出库；多出 ${n} 件无订单的预留。`, fal:n=>`还有 ${n} 件未预留待出库。`,
     lead2:(m,k)=>` ${m} 个多件订单由主管拣货，${k} 个订单超过10公斤。`, pie:d=>`数据截至 ${d}。来源：系统的订单文件、批次（待出库）和产品目录。`}
 };
-let L = 'es', CLI = 'TODOS', F = DATA.diario[DATA.diario.length-1].fecha;
+let L = 'es', TAB = 'hoy', CLI = 'TODOS', F = DATA.diario[DATA.diario.length-1].fecha;
 try { const s = localStorage.getItem('kpi-surtido-lang'); if (T[s]) L = s; } catch(e) {}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -239,7 +288,7 @@ function draw() {
   const cs = $('cli');
   cs.innerHTML = clis.map(c => `<option value="${esc(c)}">${esc(c === 'TODOS' ? t.all : c)}</option>`).join('');
   cs.value = CLI;
-  document.body.className = 'l-' + L;
+  document.body.className = 'l-' + L + ' t-' + TAB;
   document.documentElement.lang = L === 'zh' ? 'zh-CN' : L;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
   const sel = $('dia');
@@ -340,6 +389,7 @@ function draw() {
   document.querySelectorAll('.stack td[data-l]').forEach(c => c.removeAttribute('data-l'));
   $('pie').textContent = t.pie(fd(D[D.length-1].fecha));
 }
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { TAB = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.body.classList.remove('t-hoy','t-inv','t-det','t-hist'); document.body.classList.add('t-' + TAB); window.scrollTo(0, 0); }));
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch(e) {} draw(); }));
 $('dia').addEventListener('change', e => { F = e.target.value; draw(); });
 $('cli').addEventListener('change', e => { CLI = e.target.value; draw(); });
