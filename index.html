@@ -392,7 +392,7 @@ function draw() {
   if (ivAll.length) al.push(A.low(fmt(ivAll.length), ivAll.slice(0,4).map(x => `${x.sku} (${fd(addD(F, x.dias_inventario))})`).join(', ') + (ivAll.length > 4 ? '…' : '')));
   if (d.piezas_faltantes > 0) al.push(A.fal(fmt(d.piezas_faltantes)));
   if (!PUB && d.waitout_sin_pedido > 0) al.push(A.sob(fmt(d.waitout_sin_pedido)));
-  if (d.ordenes_mas_2_dias > 0) al.push(A.old(fmt(d.ordenes_mas_2_dias)));
+  if (!PUB && d.ordenes_mas_2_dias > 0) al.push(A.old(fmt(d.ordenes_mas_2_dias)));
   if (!PUB && d.ordenes_mas_10kg > 0) al.push(A.heavy(fmt(d.ordenes_mas_10kg)));
   const almD = DATA.almacen.filter(x => x.fecha === F), prevF = (DATA.diario.filter(x => x.cliente === 'TODOS').map(x => x.fecha).filter(x => x < F).pop());
   almD.filter(x => CLI === 'TODOS' || x.cliente === CLI).forEach(x => { const q = DATA.almacen.find(y => y.fecha === prevF && y.cliente === x.cliente); if (q && x.piezas - q.piezas > 200) al.push(A.inb(x.cliente, fmt(x.piezas - q.piezas), fmt(x.m3 - q.m3, 2))); });
