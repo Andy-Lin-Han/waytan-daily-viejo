@@ -1,136 +1,280 @@
-cliente,estado,ordenes
-AJO0003,Aguascalientes,43
-AJO0003,Baja California,109
-AJO0003,Baja California Sur,29
-AJO0003,Campeche,21
-AJO0003,Chiapas,89
-AJO0003,Chihuahua,116
-AJO0003,Ciudad de México,416
-AJO0003,Coahuila,68
-AJO0003,Colima,34
-AJO0003,Durango,49
-AJO0003,Estado de México,417
-AJO0003,Guanajuato,119
-AJO0003,Guerrero,60
-AJO0003,Hidalgo,66
-AJO0003,Iztacalco,1
-AJO0003,Jalisco,257
-AJO0003,Michoacán,88
-AJO0003,Morelos,47
-AJO0003,Nayarit,39
-AJO0003,Nuevo León,173
-AJO0003,Oaxaca,55
-AJO0003,Puebla,106
-AJO0003,Querétaro,69
-AJO0003,Quintana Roo,69
-AJO0003,San Luis Potosí,48
-AJO0003,Sinaloa,65
-AJO0003,Sonora,69
-AJO0003,Tabasco,49
-AJO0003,Tamaulipas,90
-AJO0003,Tlaxcala,23
-AJO0003,Veracruz,182
-AJO0003,Yucatán,66
-AJO0003,Zacatecas,27
-GUANJIAN,Campeche,1
-GUANJIAN,Coahuila,1
-GUANJIAN,Distrito Federal,1
-GUANJIAN,Estado De México,5
-GUANJIAN,Guerrero,1
-GUANJIAN,Jalisco,2
-GUANJIAN,Michoacán,1
-GUANJIAN,Nuevo León,1
-GUANJIAN,Oaxaca,1
-GUANJIAN,Puebla,4
-GUANJIAN,Querétaro,1
-GUANJIAN,Quintana Roo,1
-GUANJIAN,Sonora,1
-GUANJIAN,Veracruz,6
-GUANJIAN,Yucatán,2
-QIANXUN,Baja California,1
-QIANXUN,Guerrero,1
-QIANXUN,Jalisco,2
-QIANXUN,Michoacán,4
-QIANXUN,Sinaloa,5
-QIANXUN,Sonora,2
-SAIKE,Aguascalientes,2
-SAIKE,Chihuahua,3
-SAIKE,Coahuila,2
-SAIKE,Guanajuato,2
-SAIKE,Jalisco,2
-SAIKE,Michoacán,2
-SAIKE,Nuevo León,3
-SAIKE,Sinaloa,2
-SAIKE,Sonora,1
-SXCD2026,Aguascalientes,1
-SXCD2026,Ciudad de México,1
-SXCD2026,Jalisco,1
-SXCD2026,Puebla,1
-SXCD2026,Sinaloa,1
-TODOS,Aguascalientes,57
-TODOS,Baja California,143
-TODOS,Baja California Sur,40
-TODOS,Campeche,28
-TODOS,Chiapas,106
-TODOS,Chihuahua,146
-TODOS,Ciudad de México,524
-TODOS,Coahuila,99
-TODOS,Colima,48
-TODOS,Distrito Federal,1
-TODOS,Durango,54
-TODOS,Estado De México,5
-TODOS,Estado de México,499
-TODOS,Guanajuato,174
-TODOS,Guerrero,70
-TODOS,Hidalgo,93
-TODOS,Iztacalco,1
-TODOS,Jalisco,342
-TODOS,Michoacán,124
-TODOS,Morelos,60
-TODOS,Nayarit,43
-TODOS,Nuevo León,257
-TODOS,Oaxaca,80
-TODOS,Puebla,143
-TODOS,Querétaro,103
-TODOS,Quintana Roo,83
-TODOS,San Luis Potosí,65
-TODOS,Sinaloa,93
-TODOS,Sonora,81
-TODOS,Tabasco,60
-TODOS,Tamaulipas,121
-TODOS,Tlaxcala,31
-TODOS,Veracruz,250
-TODOS,Yucatán,81
-TODOS,Zacatecas,38
-WUBEN,Aguascalientes,11
-WUBEN,Baja California,33
-WUBEN,Baja California Sur,11
-WUBEN,Campeche,6
-WUBEN,Chiapas,17
-WUBEN,Chihuahua,27
-WUBEN,Ciudad de México,107
-WUBEN,Coahuila,28
-WUBEN,Colima,14
-WUBEN,Durango,5
-WUBEN,Estado de México,82
-WUBEN,Guanajuato,53
-WUBEN,Guerrero,8
-WUBEN,Hidalgo,27
-WUBEN,Jalisco,78
-WUBEN,Michoacán,29
-WUBEN,Morelos,13
-WUBEN,Nayarit,4
-WUBEN,Nuevo León,80
-WUBEN,Oaxaca,24
-WUBEN,Puebla,32
-WUBEN,Querétaro,33
-WUBEN,Quintana Roo,13
-WUBEN,San Luis Potosí,17
-WUBEN,Sinaloa,20
-WUBEN,Sonora,8
-WUBEN,Tabasco,11
-WUBEN,Tamaulipas,31
-WUBEN,Tlaxcala,8
-WUBEN,Veracruz,62
-WUBEN,Yucatán,13
-WUBEN,Zacatecas,11
+mes,cliente,estado,ordenes
+2026-10,AJO0003,Aguascalientes,1
+2026-10,AJO0003,Baja California,4
+2026-10,AJO0003,Baja California Sur,2
+2026-10,AJO0003,Chiapas,4
+2026-10,AJO0003,Chihuahua,2
+2026-10,AJO0003,Ciudad de México,6
+2026-10,AJO0003,Coahuila,1
+2026-10,AJO0003,Durango,1
+2026-10,AJO0003,Estado de México,4
+2026-10,AJO0003,Guanajuato,3
+2026-10,AJO0003,Guerrero,1
+2026-10,AJO0003,Jalisco,2
+2026-10,AJO0003,Michoacán,1
+2026-10,AJO0003,Nayarit,4
+2026-10,AJO0003,Nuevo León,7
+2026-10,AJO0003,Oaxaca,2
+2026-10,AJO0003,Puebla,2
+2026-10,AJO0003,Querétaro,1
+2026-10,AJO0003,Quintana Roo,3
+2026-10,AJO0003,San Luis Potosí,2
+2026-10,AJO0003,Sinaloa,3
+2026-10,AJO0003,Tamaulipas,1
+2026-10,AJO0003,Veracruz,5
+2026-10,AJO0003,Zacatecas,1
+2026-10,TODOS,Aguascalientes,1
+2026-10,TODOS,Baja California,4
+2026-10,TODOS,Baja California Sur,2
+2026-10,TODOS,Chiapas,4
+2026-10,TODOS,Chihuahua,2
+2026-10,TODOS,Ciudad de México,6
+2026-10,TODOS,Coahuila,1
+2026-10,TODOS,Durango,1
+2026-10,TODOS,Estado de México,4
+2026-10,TODOS,Guanajuato,3
+2026-10,TODOS,Guerrero,1
+2026-10,TODOS,Jalisco,2
+2026-10,TODOS,Michoacán,1
+2026-10,TODOS,Nayarit,4
+2026-10,TODOS,Nuevo León,7
+2026-10,TODOS,Oaxaca,2
+2026-10,TODOS,Puebla,2
+2026-10,TODOS,Querétaro,1
+2026-10,TODOS,Quintana Roo,3
+2026-10,TODOS,San Luis Potosí,2
+2026-10,TODOS,Sinaloa,3
+2026-10,TODOS,Tamaulipas,1
+2026-10,TODOS,Veracruz,5
+2026-10,TODOS,Zacatecas,1
+2026-11,AJO0003,Aguascalientes,11
+2026-11,AJO0003,Baja California,41
+2026-11,AJO0003,Baja California Sur,8
+2026-11,AJO0003,Campeche,5
+2026-11,AJO0003,Chiapas,23
+2026-11,AJO0003,Chihuahua,41
+2026-11,AJO0003,Ciudad de México,143
+2026-11,AJO0003,Coahuila,35
+2026-11,AJO0003,Colima,13
+2026-11,AJO0003,Durango,14
+2026-11,AJO0003,Estado de México,113
+2026-11,AJO0003,Guanajuato,41
+2026-11,AJO0003,Guerrero,15
+2026-11,AJO0003,Hidalgo,25
+2026-11,AJO0003,Iztacalco,1
+2026-11,AJO0003,Jalisco,94
+2026-11,AJO0003,Michoacán,24
+2026-11,AJO0003,Morelos,19
+2026-11,AJO0003,Nayarit,11
+2026-11,AJO0003,Nuevo León,59
+2026-11,AJO0003,Oaxaca,15
+2026-11,AJO0003,Puebla,35
+2026-11,AJO0003,Querétaro,26
+2026-11,AJO0003,Quintana Roo,17
+2026-11,AJO0003,San Luis Potosí,20
+2026-11,AJO0003,Sinaloa,13
+2026-11,AJO0003,Sonora,23
+2026-11,AJO0003,Tabasco,17
+2026-11,AJO0003,Tamaulipas,33
+2026-11,AJO0003,Tlaxcala,10
+2026-11,AJO0003,Veracruz,56
+2026-11,AJO0003,Yucatán,23
+2026-11,AJO0003,Zacatecas,5
+2026-11,TODOS,Aguascalientes,16
+2026-11,TODOS,Baja California,60
+2026-11,TODOS,Baja California Sur,12
+2026-11,TODOS,Campeche,9
+2026-11,TODOS,Chiapas,30
+2026-11,TODOS,Chihuahua,54
+2026-11,TODOS,Ciudad de México,193
+2026-11,TODOS,Coahuila,51
+2026-11,TODOS,Colima,17
+2026-11,TODOS,Durango,17
+2026-11,TODOS,Estado de México,150
+2026-11,TODOS,Guanajuato,62
+2026-11,TODOS,Guerrero,19
+2026-11,TODOS,Hidalgo,39
+2026-11,TODOS,Iztacalco,1
+2026-11,TODOS,Jalisco,127
+2026-11,TODOS,Michoacán,35
+2026-11,TODOS,Morelos,22
+2026-11,TODOS,Nayarit,14
+2026-11,TODOS,Nuevo León,90
+2026-11,TODOS,Oaxaca,32
+2026-11,TODOS,Puebla,50
+2026-11,TODOS,Querétaro,40
+2026-11,TODOS,Quintana Roo,23
+2026-11,TODOS,San Luis Potosí,25
+2026-11,TODOS,Sinaloa,23
+2026-11,TODOS,Sonora,25
+2026-11,TODOS,Tabasco,24
+2026-11,TODOS,Tamaulipas,44
+2026-11,TODOS,Tlaxcala,15
+2026-11,TODOS,Veracruz,85
+2026-11,TODOS,Yucatán,27
+2026-11,TODOS,Zacatecas,11
+2026-11,WUBEN,Aguascalientes,5
+2026-11,WUBEN,Baja California,19
+2026-11,WUBEN,Baja California Sur,4
+2026-11,WUBEN,Campeche,4
+2026-11,WUBEN,Chiapas,7
+2026-11,WUBEN,Chihuahua,13
+2026-11,WUBEN,Ciudad de México,50
+2026-11,WUBEN,Coahuila,16
+2026-11,WUBEN,Colima,4
+2026-11,WUBEN,Durango,3
+2026-11,WUBEN,Estado de México,37
+2026-11,WUBEN,Guanajuato,21
+2026-11,WUBEN,Guerrero,4
+2026-11,WUBEN,Hidalgo,14
+2026-11,WUBEN,Jalisco,33
+2026-11,WUBEN,Michoacán,11
+2026-11,WUBEN,Morelos,3
+2026-11,WUBEN,Nayarit,3
+2026-11,WUBEN,Nuevo León,31
+2026-11,WUBEN,Oaxaca,17
+2026-11,WUBEN,Puebla,15
+2026-11,WUBEN,Querétaro,14
+2026-11,WUBEN,Quintana Roo,6
+2026-11,WUBEN,San Luis Potosí,5
+2026-11,WUBEN,Sinaloa,10
+2026-11,WUBEN,Sonora,2
+2026-11,WUBEN,Tabasco,7
+2026-11,WUBEN,Tamaulipas,11
+2026-11,WUBEN,Tlaxcala,5
+2026-11,WUBEN,Veracruz,29
+2026-11,WUBEN,Yucatán,4
+2026-11,WUBEN,Zacatecas,6
+2026-12,AJO0003,Aguascalientes,31
+2026-12,AJO0003,Baja California,64
+2026-12,AJO0003,Baja California Sur,19
+2026-12,AJO0003,Campeche,16
+2026-12,AJO0003,Chiapas,62
+2026-12,AJO0003,Chihuahua,73
+2026-12,AJO0003,Ciudad de México,267
+2026-12,AJO0003,Coahuila,32
+2026-12,AJO0003,Colima,21
+2026-12,AJO0003,Durango,34
+2026-12,AJO0003,Estado de México,300
+2026-12,AJO0003,Guanajuato,75
+2026-12,AJO0003,Guerrero,44
+2026-12,AJO0003,Hidalgo,41
+2026-12,AJO0003,Jalisco,161
+2026-12,AJO0003,Michoacán,63
+2026-12,AJO0003,Morelos,28
+2026-12,AJO0003,Nayarit,24
+2026-12,AJO0003,Nuevo León,107
+2026-12,AJO0003,Oaxaca,38
+2026-12,AJO0003,Puebla,69
+2026-12,AJO0003,Querétaro,42
+2026-12,AJO0003,Quintana Roo,49
+2026-12,AJO0003,San Luis Potosí,26
+2026-12,AJO0003,Sinaloa,49
+2026-12,AJO0003,Sonora,46
+2026-12,AJO0003,Tabasco,32
+2026-12,AJO0003,Tamaulipas,56
+2026-12,AJO0003,Tlaxcala,13
+2026-12,AJO0003,Veracruz,121
+2026-12,AJO0003,Yucatán,43
+2026-12,AJO0003,Zacatecas,21
+2026-12,GUANJIAN,Campeche,1
+2026-12,GUANJIAN,Coahuila,1
+2026-12,GUANJIAN,Distrito Federal,1
+2026-12,GUANJIAN,Estado De México,5
+2026-12,GUANJIAN,Guerrero,1
+2026-12,GUANJIAN,Jalisco,2
+2026-12,GUANJIAN,Michoacán,1
+2026-12,GUANJIAN,Nuevo León,1
+2026-12,GUANJIAN,Oaxaca,1
+2026-12,GUANJIAN,Puebla,4
+2026-12,GUANJIAN,Querétaro,1
+2026-12,GUANJIAN,Quintana Roo,1
+2026-12,GUANJIAN,Sonora,1
+2026-12,GUANJIAN,Veracruz,6
+2026-12,GUANJIAN,Yucatán,2
+2026-12,QIANXUN,Baja California,1
+2026-12,QIANXUN,Guerrero,1
+2026-12,QIANXUN,Jalisco,2
+2026-12,QIANXUN,Michoacán,4
+2026-12,QIANXUN,Sinaloa,5
+2026-12,QIANXUN,Sonora,2
+2026-12,SAIKE,Aguascalientes,2
+2026-12,SAIKE,Chihuahua,3
+2026-12,SAIKE,Coahuila,2
+2026-12,SAIKE,Guanajuato,2
+2026-12,SAIKE,Jalisco,2
+2026-12,SAIKE,Michoacán,2
+2026-12,SAIKE,Nuevo León,3
+2026-12,SAIKE,Sinaloa,2
+2026-12,SAIKE,Sonora,1
+2026-12,SXCD2026,Aguascalientes,1
+2026-12,SXCD2026,Ciudad de México,1
+2026-12,SXCD2026,Jalisco,1
+2026-12,SXCD2026,Puebla,1
+2026-12,SXCD2026,Sinaloa,1
+2026-12,TODOS,Aguascalientes,40
+2026-12,TODOS,Baja California,79
+2026-12,TODOS,Baja California Sur,26
+2026-12,TODOS,Campeche,19
+2026-12,TODOS,Chiapas,72
+2026-12,TODOS,Chihuahua,90
+2026-12,TODOS,Ciudad de México,325
+2026-12,TODOS,Coahuila,47
+2026-12,TODOS,Colima,31
+2026-12,TODOS,Distrito Federal,1
+2026-12,TODOS,Durango,36
+2026-12,TODOS,Estado De México,5
+2026-12,TODOS,Estado de México,345
+2026-12,TODOS,Guanajuato,109
+2026-12,TODOS,Guerrero,50
+2026-12,TODOS,Hidalgo,54
+2026-12,TODOS,Jalisco,213
+2026-12,TODOS,Michoacán,88
+2026-12,TODOS,Morelos,38
+2026-12,TODOS,Nayarit,25
+2026-12,TODOS,Nuevo León,160
+2026-12,TODOS,Oaxaca,46
+2026-12,TODOS,Puebla,91
+2026-12,TODOS,Querétaro,62
+2026-12,TODOS,Quintana Roo,57
+2026-12,TODOS,San Luis Potosí,38
+2026-12,TODOS,Sinaloa,67
+2026-12,TODOS,Sonora,56
+2026-12,TODOS,Tabasco,36
+2026-12,TODOS,Tamaulipas,76
+2026-12,TODOS,Tlaxcala,16
+2026-12,TODOS,Veracruz,160
+2026-12,TODOS,Yucatán,54
+2026-12,TODOS,Zacatecas,26
+2026-12,WUBEN,Aguascalientes,6
+2026-12,WUBEN,Baja California,14
+2026-12,WUBEN,Baja California Sur,7
+2026-12,WUBEN,Campeche,2
+2026-12,WUBEN,Chiapas,10
+2026-12,WUBEN,Chihuahua,14
+2026-12,WUBEN,Ciudad de México,57
+2026-12,WUBEN,Coahuila,12
+2026-12,WUBEN,Colima,10
+2026-12,WUBEN,Durango,2
+2026-12,WUBEN,Estado de México,45
+2026-12,WUBEN,Guanajuato,32
+2026-12,WUBEN,Guerrero,4
+2026-12,WUBEN,Hidalgo,13
+2026-12,WUBEN,Jalisco,45
+2026-12,WUBEN,Michoacán,18
+2026-12,WUBEN,Morelos,10
+2026-12,WUBEN,Nayarit,1
+2026-12,WUBEN,Nuevo León,49
+2026-12,WUBEN,Oaxaca,7
+2026-12,WUBEN,Puebla,17
+2026-12,WUBEN,Querétaro,19
+2026-12,WUBEN,Quintana Roo,7
+2026-12,WUBEN,San Luis Potosí,12
+2026-12,WUBEN,Sinaloa,10
+2026-12,WUBEN,Sonora,6
+2026-12,WUBEN,Tabasco,4
+2026-12,WUBEN,Tamaulipas,20
+2026-12,WUBEN,Tlaxcala,3
+2026-12,WUBEN,Veracruz,33
+2026-12,WUBEN,Yucatán,9
+2026-12,WUBEN,Zacatecas,5
