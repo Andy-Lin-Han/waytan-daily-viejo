@@ -1,37 +1,37 @@
 cliente,estado,ordenes
-AJO0003,Aguascalientes,41
-AJO0003,Baja California,107
+AJO0003,Aguascalientes,43
+AJO0003,Baja California,109
 AJO0003,Baja California Sur,29
-AJO0003,Campeche,20
-AJO0003,Chiapas,88
-AJO0003,Chihuahua,114
-AJO0003,Ciudad de México,402
-AJO0003,Coahuila,65
+AJO0003,Campeche,21
+AJO0003,Chiapas,89
+AJO0003,Chihuahua,116
+AJO0003,Ciudad de México,416
+AJO0003,Coahuila,68
 AJO0003,Colima,34
-AJO0003,Durango,48
-AJO0003,Estado de México,405
-AJO0003,Guanajuato,117
-AJO0003,Guerrero,57
-AJO0003,Hidalgo,63
+AJO0003,Durango,49
+AJO0003,Estado de México,417
+AJO0003,Guanajuato,119
+AJO0003,Guerrero,60
+AJO0003,Hidalgo,66
 AJO0003,Iztacalco,1
-AJO0003,Jalisco,249
-AJO0003,Michoacán,85
-AJO0003,Morelos,45
-AJO0003,Nayarit,38
-AJO0003,Nuevo León,169
-AJO0003,Oaxaca,54
-AJO0003,Puebla,101
-AJO0003,Querétaro,68
-AJO0003,Quintana Roo,63
-AJO0003,San Luis Potosí,44
-AJO0003,Sinaloa,61
-AJO0003,Sonora,65
-AJO0003,Tabasco,45
-AJO0003,Tamaulipas,88
+AJO0003,Jalisco,257
+AJO0003,Michoacán,88
+AJO0003,Morelos,47
+AJO0003,Nayarit,39
+AJO0003,Nuevo León,173
+AJO0003,Oaxaca,55
+AJO0003,Puebla,106
+AJO0003,Querétaro,69
+AJO0003,Quintana Roo,69
+AJO0003,San Luis Potosí,48
+AJO0003,Sinaloa,65
+AJO0003,Sonora,69
+AJO0003,Tabasco,49
+AJO0003,Tamaulipas,90
 AJO0003,Tlaxcala,23
-AJO0003,Veracruz,178
-AJO0003,Yucatán,65
-AJO0003,Zacatecas,25
+AJO0003,Veracruz,182
+AJO0003,Yucatán,66
+AJO0003,Zacatecas,27
 GUANJIAN,Campeche,1
 GUANJIAN,Coahuila,1
 GUANJIAN,Distrito Federal,1
@@ -39,12 +39,13 @@ GUANJIAN,Estado De México,5
 GUANJIAN,Guerrero,1
 GUANJIAN,Jalisco,2
 GUANJIAN,Michoacán,1
+GUANJIAN,Nuevo León,1
 GUANJIAN,Oaxaca,1
-GUANJIAN,Puebla,3
+GUANJIAN,Puebla,4
 GUANJIAN,Querétaro,1
 GUANJIAN,Quintana Roo,1
 GUANJIAN,Sonora,1
-GUANJIAN,Veracruz,5
+GUANJIAN,Veracruz,6
 GUANJIAN,Yucatán,2
 QIANXUN,Baja California,1
 QIANXUN,Guerrero,1
@@ -66,53 +67,53 @@ SXCD2026,Ciudad de México,1
 SXCD2026,Jalisco,1
 SXCD2026,Puebla,1
 SXCD2026,Sinaloa,1
-TODOS,Aguascalientes,54
-TODOS,Baja California,141
+TODOS,Aguascalientes,57
+TODOS,Baja California,143
 TODOS,Baja California Sur,40
-TODOS,Campeche,27
-TODOS,Chiapas,105
-TODOS,Chihuahua,144
-TODOS,Ciudad de México,509
-TODOS,Coahuila,96
+TODOS,Campeche,28
+TODOS,Chiapas,106
+TODOS,Chihuahua,146
+TODOS,Ciudad de México,524
+TODOS,Coahuila,99
 TODOS,Colima,48
 TODOS,Distrito Federal,1
-TODOS,Durango,53
+TODOS,Durango,54
 TODOS,Estado De México,5
-TODOS,Estado de México,486
-TODOS,Guanajuato,171
-TODOS,Guerrero,67
-TODOS,Hidalgo,90
+TODOS,Estado de México,499
+TODOS,Guanajuato,174
+TODOS,Guerrero,70
+TODOS,Hidalgo,93
 TODOS,Iztacalco,1
-TODOS,Jalisco,334
-TODOS,Michoacán,121
-TODOS,Morelos,58
-TODOS,Nayarit,42
-TODOS,Nuevo León,252
-TODOS,Oaxaca,79
-TODOS,Puebla,137
-TODOS,Querétaro,102
-TODOS,Quintana Roo,77
-TODOS,San Luis Potosí,61
-TODOS,Sinaloa,89
-TODOS,Sonora,77
-TODOS,Tabasco,55
-TODOS,Tamaulipas,119
+TODOS,Jalisco,342
+TODOS,Michoacán,124
+TODOS,Morelos,60
+TODOS,Nayarit,43
+TODOS,Nuevo León,257
+TODOS,Oaxaca,80
+TODOS,Puebla,143
+TODOS,Querétaro,103
+TODOS,Quintana Roo,83
+TODOS,San Luis Potosí,65
+TODOS,Sinaloa,93
+TODOS,Sonora,81
+TODOS,Tabasco,60
+TODOS,Tamaulipas,121
 TODOS,Tlaxcala,31
-TODOS,Veracruz,245
-TODOS,Yucatán,80
-TODOS,Zacatecas,36
-WUBEN,Aguascalientes,10
+TODOS,Veracruz,250
+TODOS,Yucatán,81
+TODOS,Zacatecas,38
+WUBEN,Aguascalientes,11
 WUBEN,Baja California,33
 WUBEN,Baja California Sur,11
 WUBEN,Campeche,6
 WUBEN,Chiapas,17
 WUBEN,Chihuahua,27
-WUBEN,Ciudad de México,106
+WUBEN,Ciudad de México,107
 WUBEN,Coahuila,28
 WUBEN,Colima,14
 WUBEN,Durango,5
-WUBEN,Estado de México,81
-WUBEN,Guanajuato,52
+WUBEN,Estado de México,82
+WUBEN,Guanajuato,53
 WUBEN,Guerrero,8
 WUBEN,Hidalgo,27
 WUBEN,Jalisco,78
@@ -127,7 +128,7 @@ WUBEN,Quintana Roo,13
 WUBEN,San Luis Potosí,17
 WUBEN,Sinaloa,20
 WUBEN,Sonora,8
-WUBEN,Tabasco,10
+WUBEN,Tabasco,11
 WUBEN,Tamaulipas,31
 WUBEN,Tlaxcala,8
 WUBEN,Veracruz,62
