@@ -63,6 +63,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
         <label><span class="es">Día</span><span class="en">Day</span><span class="zh">日期</span> <select id="dia" aria-label="Día / Day / 日期"></select></label>
       </div>
     </div>
+    <div class="cnt"><div><span class="zh">万泰云仓 · 运营数据看板</span><span class="es">万泰云仓 · Tablero de operación</span><span class="en">万泰云仓 · Operations dashboard</span><i>WANTAI CLOUD WAREHOUSE</i></div></div>
     <div class="hero" data-g="hoy">
       <div>
         <h1 id="titular"></h1>
@@ -336,6 +337,53 @@ tr.on td{background:light-dark(#eef2f8,#1c2945)}
 details{font-size:13px}
 footer{font-size:12px}
 @media(max-width:700px){.tabs{background:#10275c;border-top:1px solid rgba(255,255,255,.14)}.tabs button[aria-pressed=true]{color:#fff}.tabs svg{stroke-width:1.6}.logo{height:42px}}
+</style>
+<style id="china">
+/* Versión pública: estilo "数据大屏" (tablero de datos chino) */
+.cnt{display:none}
+.pub{--bg:#040b22;--panel:rgba(7,24,62,.78);--ink:#e4f0ff;--mute:#86a8d6;--line:#173a72;--acc:#00d8ff;--cy:#00e4ff;--ok:#38e6a2;--bad:#ff5a5f;color-scheme:dark;
+ background:#040b22 linear-gradient(rgba(0,140,255,.055) 1px,transparent 1px) 0 0/100% 44px,#040b22 linear-gradient(90deg,rgba(0,140,255,.055) 1px,transparent 1px) 0 0/44px 100%;background-blend-mode:normal;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Schibsted Grotesk",system-ui,sans-serif}
+.pub .top{background:radial-gradient(120% 140% at 50% 0%,#11408f 0%,#08205a 45%,#040b22 100%);border-bottom:1px solid rgba(0,216,255,.35);box-shadow:0 6px 30px rgba(0,120,255,.18)}
+.pub .bar{border-bottom:0}
+.pub .cnt{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 0 2px;font-size:clamp(20px,3vw,34px);font-weight:700;letter-spacing:.18em;
+ background:linear-gradient(180deg,#ffffff 0%,#9fe8ff 60%,#3fb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.pub .cnt::before,.pub .cnt::after{content:"";flex:1;max-width:280px;height:2px;background:linear-gradient(90deg,transparent,#00e4ff)}
+.pub .cnt::after{background:linear-gradient(90deg,#00e4ff,transparent)}
+.pub .cnt i{font-style:normal;display:block;font-size:11px;letter-spacing:.35em;font-weight:500;color:#7fb8e6;-webkit-text-fill-color:#7fb8e6;text-align:center;margin-top:2px}
+.pub .logo{background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(0,228,255,.5),0 0 18px rgba(0,180,255,.35)}
+.pub .seg{border-color:rgba(0,216,255,.45)}.pub .seg button{color:#a9c8ee}.pub .seg button[aria-pressed=true]{background:linear-gradient(180deg,#00e4ff,#0090d8);color:#04102c}
+.pub select{background:rgba(4,16,48,.8);border-color:rgba(0,216,255,.45);color:#e4f0ff}
+.pub .hero h1{color:#fff;letter-spacing:.04em}
+.pub .figs{border:0;background:transparent;gap:10px}
+.pub .fig{background:rgba(0,60,140,.35);border:1px solid rgba(0,216,255,.35)!important;box-shadow:inset 0 0 20px rgba(0,160,255,.18)}
+.pub .fig .v,.pub .xg .v,.pub .kp .v{font-family:"DIN Alternate","Bahnschrift","DIN","Roboto Condensed","Noto Sans SC",sans-serif;color:#00e4ff;text-shadow:0 0 14px rgba(0,228,255,.55);font-weight:700;letter-spacing:.02em}
+.pub .card{border:1px solid rgba(0,180,255,.28);border-radius:2px;box-shadow:inset 0 0 26px rgba(0,140,255,.14),0 0 0 1px rgba(0,0,0,.2);
+ background:
+ linear-gradient(#00e4ff,#00e4ff) top left/16px 2px no-repeat,linear-gradient(#00e4ff,#00e4ff) top left/2px 16px no-repeat,
+ linear-gradient(#00e4ff,#00e4ff) top right/16px 2px no-repeat,linear-gradient(#00e4ff,#00e4ff) top right/2px 16px no-repeat,
+ linear-gradient(#00e4ff,#00e4ff) bottom left/16px 2px no-repeat,linear-gradient(#00e4ff,#00e4ff) bottom left/2px 16px no-repeat,
+ linear-gradient(#00e4ff,#00e4ff) bottom right/16px 2px no-repeat,linear-gradient(#00e4ff,#00e4ff) bottom right/2px 16px no-repeat,
+ linear-gradient(180deg,rgba(9,34,86,.85),rgba(5,18,50,.85))}
+.pub .card h2{font-size:17px;letter-spacing:.08em;color:#fff;padding:7px 12px;margin:-4px -4px 0;border-left:4px solid #00e4ff;background:linear-gradient(90deg,rgba(0,200,255,.28),rgba(0,200,255,0) 75%)}
+.pub .card h2::after{content:"";display:inline-block;width:26px;height:6px;margin-inline-start:10px;vertical-align:middle;background:repeating-linear-gradient(135deg,#00e4ff 0 3px,transparent 3px 6px);opacity:.8}
+.pub .sub{color:#86a8d6;margin-top:10px}
+.pub .exec{border-top:0}.pub .exec .sub{color:#9ec1ea}
+.pub .xg{background:transparent;border:0;gap:10px}
+.pub .xg div.c{background:rgba(0,70,160,.28);border:1px solid rgba(0,216,255,.3);box-shadow:inset 0 0 16px rgba(0,160,255,.15)}
+.pub .xg .k{color:#a9c8ee}.pub .xg .d{color:#7fa3d1}
+.pub .band{background:linear-gradient(180deg,rgba(9,34,86,.9),rgba(5,18,50,.9))}
+.pub .kp{background:transparent;border:0;gap:10px}.pub .kp div{background:rgba(0,70,160,.28);border:1px solid rgba(0,216,255,.3)}
+.pub .alerts{border-left:1px solid rgba(255,90,95,.5)}.pub .alerts h2{border-left-color:#ff5a5f;background:linear-gradient(90deg,rgba(255,90,95,.25),transparent 75%)}
+.pub .fill,.pub .stk{border-radius:1px;box-shadow:0 0 10px rgba(0,200,255,.25)}
+.pub .fill{background:linear-gradient(90deg,#0a6cff,#00e4ff)}
+.pub .fill[style*="var(--ink)"]{background:linear-gradient(90deg,#0a6cff,#00e4ff)!important}
+.pub .val b{color:#fff}
+.pub th{color:#7fb8e6;border-bottom:1px solid rgba(0,216,255,.6);background:rgba(0,120,255,.12);letter-spacing:.04em}
+.pub td{border-bottom:1px solid rgba(23,58,114,.8)}
+.pub tbody tr:nth-child(even) td{background:rgba(0,90,200,.07)}
+.pub .tabs{background:#061536;border-top:1px solid rgba(0,216,255,.4)}
+.pub footer{color:#5f80ad}
+.pub .upd{color:#00e4ff}
 </style>
 <script>
 {
