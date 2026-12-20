@@ -159,6 +159,16 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <p class="sub" id="x-sub"></p>
       <div class="xg" id="x-kp"></div>
     </section>
+    <section data-g="hist" class="card">
+      <h2><span class="es">Crecimiento por mes</span><span class="en">Monthly growth</span><span class="zh">月度订单增长</span></h2>
+      <p class="sub" id="gm-sub"></p>
+      <div id="gm"></div>
+    </section>
+    <section data-g="hist" class="card">
+      <h2><span class="es">Reparto por cliente</span><span class="en">Share by client</span><span class="zh">客户订单占比</span></h2>
+      <p class="sub" id="dn-sub"></p>
+      <div id="dn" class="dn"></div>
+    </section>
     <section data-g="hoy" class="np card full alerts">
       <h2><span class="es">Alertas del día</span><span class="en">Today's alerts</span><span class="zh">当日提醒</span></h2>
       <ul id="alertas"></ul>
@@ -340,6 +350,19 @@ details{font-size:13px}
 footer{font-size:12px}
 @media(max-width:700px){.tabs{background:#10275c;border-top:1px solid rgba(255,255,255,.14)}.tabs button[aria-pressed=true]{color:#fff}.tabs svg{stroke-width:1.6}.logo{height:42px}}
 </style>
+<style>.gmw{display:flex;align-items:flex-end;gap:clamp(14px,4vw,40px);height:250px;padding:12px 6px 0;margin-top:8px;border-bottom:1px solid var(--line)}
+.gmc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;min-width:0}
+.gmb{width:min(76px,70%);position:relative;display:flex;flex-direction:column-reverse}
+.gmb i{display:block;width:100%;background:#1b2a4a;border-radius:4px 4px 0 0}.gmb i.pj{background:repeating-linear-gradient(135deg,#c9d3e8 0 6px,#e3e8f3 6px 12px);border-radius:4px 4px 0 0}
+.gmb i+i{border-radius:4px 4px 0 0}.gmb i.r{border-radius:0}
+.gmc.on .gmb i:not(.pj){background:var(--acc)}
+.gmv{font-weight:700;font-size:15px;margin-bottom:6px;white-space:nowrap;text-align:center}.gmv small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.gml{font-size:13px;color:var(--mute);padding:8px 0 0;text-align:center}
+.gmg{font-size:12px;font-weight:700;color:var(--ok)}
+.dn{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}.dn svg{width:190px;height:190px;flex:none}.dn path{cursor:pointer;transition:opacity .15s}.dn path:hover{opacity:.8}
+.dnl{flex:1;min-width:180px;display:grid;gap:6px}.dnl div,.dnl div span,.dnl div b{color:var(--ink)}.dnl div span.p{color:var(--mute)}.dnl div{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding:3px 4px;border-radius:4px}.dnl div:hover,.dnl div.on{background:#f1f4fa}
+.dnl i{width:12px;height:12px;border-radius:2px}.dnl b{font-variant-numeric:tabular-nums}.dnl span.p{color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+</style>
 <style id="china">
 /* Versión pública: ejecutivo, sencillo. Cabecera azul marino con título chino; cuerpo claro; acento rojo. */
 .cnt,.chips{display:none}
@@ -498,6 +521,33 @@ function draw() {
   const almD = DATA.almacen.filter(x => x.fecha === F), prevF = (DATA.diario.filter(x => x.cliente === 'TODOS').map(x => x.fecha).filter(x => x < F).pop());
   almD.filter(x => CLI === 'TODOS' || x.cliente === CLI).forEach(x => { const q = DATA.almacen.find(y => y.fecha === prevF && y.cliente === x.cliente); if (q && x.piezas - q.piezas > 200) al.push(A.inb(x.cliente, fmt(x.piezas - q.piezas), fmt(x.m3 - q.m3, 2))); });
   $('alertas').innerHTML = al.length ? al.map(x => `<li>${esc(x)}</li>`).join('') : `<li class="okk">${esc(A.none)}</li>`;
+
+  // crecimiento por mes + reparto por cliente
+  { const ml = m => { const [y,mm] = m.split('-'); return L === 'zh' ? `${+mm}月` : new Date(Date.UTC(+y, +mm-1, 1)).toLocaleDateString(T[L].loc, {month:'short', timeZone:'UTC'}); };
+    const HMc = DATA.hist_mes.filter(r => r.cliente === CLI).sort((a,b) => a.mes < b.mes ? -1 : 1), last = HMc[HMc.length-1];
+    const dim = m => { const [y,mm] = m.split('-'); return new Date(Date.UTC(+y, +mm, 0)).getUTCDate(); };
+    const lastD = DATA.hist_rango[1] || '', fin = last && lastD.slice(0,7) === last.mes ? +lastD.slice(8) : null;
+    const proj = last && fin && fin < dim(last.mes) ? Math.round(+last.ordenes / fin * dim(last.mes)) : null;
+    const mxv = Math.max(...HMc.map(r => +r.ordenes), proj || 0, 1);
+    const W = {es:{p:'proyección',g:(m,v)=>`Al ritmo actual, ${m} cerraría en unas ${v} órdenes.`,n:'Órdenes despachadas por mes.'},en:{p:'projected',g:(m,v)=>`At the current pace, ${m} would close at about ${v} orders.`,n:'Orders shipped per month.'},zh:{p:'预计',g:(m,v)=>`按当前速度，${m}预计完成约 ${v} 单。`,n:'每月发货订单。'}}[L];
+    $('gm-sub').textContent = W.n + (proj ? ' ' + W.g(ml(last.mes), fmt(proj)) : '');
+    $('gm').innerHTML = `<div class="gmw">${HMc.map((r,i) => { const v = +r.ordenes, pv = i ? +HMc[i-1].ordenes / +HMc[i-1].dias : null, g = pv ? (v / +r.dias / pv - 1) * 100 : null, isL = r === last && proj, h = 150 * v / mxv, hp = isL ? 150 * (proj - v) / mxv : 0;
+      return `<div class="gmc ${r.mes === MES ? 'on' : ''}" data-m="${r.mes}"><div class="gmv">${fmt(v)}${isL ? `<small>${esc(W.p)} ${fmt(proj)}</small>` : ''}${g != null ? `<small class="gmg">${g >= 0 ? '+' : ''}${fmt(g,0)}% ${esc({es:'por día',en:'per day',zh:'日均'}[L])}</small>` : ''}</div><div class="gmb"><i style="height:${h}px"></i>${isL ? `<i class="pj" style="height:${hp}px"></i>` : ''}</div><div class="gml">${esc(ml(r.mes))}</div></div>`; }).join('')}</div>`;
+    $('gm').querySelectorAll('.gmc').forEach(c => c.onclick = () => { MES = MES === c.dataset.m ? '' : c.dataset.m; draw(); });
+    // dona
+    const CCd = ['#1b2a4a','#1cc0de','#c8961e','#7a8aa6','#3a7d44','#b5341f','#8e5ea2'];
+    const rows = DATA.hist_mes.filter(r => r.cliente !== 'TODOS' && (!MES || r.mes === MES)), o = {};
+    rows.forEach(r => o[r.cliente] = (o[r.cliente] || 0) + +r.ordenes);
+    const cs = Object.entries(o).sort((a,b) => b[1] - a[1]), tot = cs.reduce((a,x) => a + x[1], 0) || 1;
+    const allCl = [...new Set(DATA.hist_mes.filter(r => r.cliente !== 'TODOS').map(r => r.cliente))].sort((a,b) => (o[b]||0) - (o[a]||0)), colC = c => CCd[Math.max(0, allCl.indexOf(c)) % CCd.length];
+    let a0 = -Math.PI/2; const R = 90, r0 = 56, arc = (a1, a2) => { const L1 = a2 - a1 > Math.PI ? 1 : 0, p = (r, a) => `${100 + r*Math.cos(a)},${100 + r*Math.sin(a)}`; return `M${p(R,a1)} A${R},${R} 0 ${L1} 1 ${p(R,a2)} L${p(r0,a2)} A${r0},${r0} 0 ${L1} 0 ${p(r0,a1)} Z`; };
+    const segs = cs.map(([c,v]) => { const a1 = a0, a2 = a0 + 2*Math.PI*v/tot - (cs.length > 1 ? 0.012 : 0.0001); a0 += 2*Math.PI*v/tot; return `<path d="${arc(a1,a2)}" fill="${colC(c)}" data-c="${esc(c)}" opacity="${CLI === 'TODOS' || CLI === c ? 1 : .25}"><title>${esc(c)} · ${fmt(v)} · ${fmt(100*v/tot,1)}%</title></path>`; }).join('');
+    const sel = CLI !== 'TODOS' ? cs.find(x => x[0] === CLI) : null;
+    $('dn-sub').textContent = (MES ? {es:'Órdenes de ',en:'Orders in ',zh:''}[L] + ml(MES) + ({zh:'订单',es:'',en:''}[L]) : {es:'Todas las órdenes despachadas',en:'All orders shipped',zh:'全部已发货订单'}[L]) + ' · ' + {es:'toca un cliente para filtrar',en:'tap a client to filter',zh:'点击客户可筛选'}[L];
+    $('dn').innerHTML = `<svg viewBox="0 0 200 200">${segs}<text x="100" y="96" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${sel ? fmt(100*sel[1]/tot,0)+'%' : fmt(tot)}</text><text x="100" y="118" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(sel ? CLI : t.ord)}</text></svg>`
+      + `<div class="dnl">${cs.map(([c,v]) => `<div data-c="${esc(c)}" class="${c === CLI ? 'on' : ''}"><i style="background:${colC(c)}"></i><span>${esc(c)}</span><b>${fmt(v)}</b><span class="p">${fmt(100*v/tot,1)}%</span></div>`).join('')}</div>`;
+    $('dn').querySelectorAll('[data-c]').forEach(e => e.onclick = () => { CLI = CLI === e.dataset.c ? 'TODOS' : e.dataset.c; if (!clis.includes(CLI)) CLI = 'TODOS'; draw(); });
+  }
   // almacenaje
   $('alm').innerHTML = almD.slice().sort((a,b) => b.m3 - a.m3).map(x => { const q = DATA.almacen.find(y => y.fecha === prevF && y.cliente === x.cliente); const ch = q ? Math.round((x.m3 - q.m3)*100)/100 : null;
     return `<tr class="clk ${CLI !== 'TODOS' && x.cliente === CLI ? 'on' : ''}" data-c="${esc(x.cliente)}"><td>${esc(x.cliente)}</td><td class="n">${fmt(x.skus)}</td><td class="n">${fmt(x.ubicaciones)}</td><td class="n">${fmt(x.piezas)}</td><td class="n"><b>${fmt(x.m3,2)}</b></td><td class="n">${fmt(x.kg,0)}</td><td class="n">${ch == null ? '—' : (ch > 0 ? '+' : ch < 0 ? '−' : '±') + fmt(Math.abs(ch),2)}</td></tr>`; }).join('');
