@@ -66,6 +66,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
     </div>
     <div class="cnt"><div><span class="zh">万泰云仓 · 运营数据看板</span><span class="es">万泰云仓 · Tablero de operación</span><span class="en">万泰云仓 · Operations dashboard</span><i>WANTAI CLOUD WAREHOUSE</i></div></div>
     <div class="chips" id="chips"></div>
+    <div class="rib" id="rib"></div>
     <div class="hero" data-g="hoy">
       <div>
         <h1 id="titular"></h1>
@@ -167,7 +168,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
     <section data-g="hist" class="card">
       <h2><span class="es">Reparto por cliente</span><span class="en">Share by client</span><span class="zh">客户订单占比</span></h2>
       <p class="sub" id="dn-sub"></p>
-      <div id="dn" class="dn"></div>
+      <div id="dn" class="dnt"></div>
     </section>
     <section data-g="hoy" class="np card full alerts">
       <h2><span class="es">Alertas del día</span><span class="en">Today's alerts</span><span class="zh">当日提醒</span></h2>
@@ -359,9 +360,25 @@ footer{font-size:12px}
 .gmv{font-weight:700;font-size:15px;margin-bottom:6px;white-space:nowrap;text-align:center}.gmv small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
 .gml{font-size:13px;color:var(--mute);padding:8px 0 0;text-align:center}
 .gmg{font-size:12px;font-weight:700;color:var(--ok)}
-.dn{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}.dn svg{width:190px;height:190px;flex:none}.dn path{cursor:pointer;transition:opacity .15s}.dn path:hover{opacity:.8}
+.dnt{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}.dnt svg{width:190px;height:190px;flex:none}.dnt path{cursor:pointer;transition:opacity .15s}.dn path:hover{opacity:.8}
 .dnl{flex:1;min-width:180px;display:grid;gap:6px}.dnl div,.dnl div span,.dnl div b{color:var(--ink)}.dnl div span.p{color:var(--mute)}.dnl div{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding:3px 4px;border-radius:4px}.dnl div:hover,.dnl div.on{background:#f1f4fa}
 .dnl i{width:12px;height:12px;border-radius:2px}.dnl b{font-variant-numeric:tabular-nums}.dnl span.p{color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+</style>
+<style>
+@keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes fi{from{opacity:0;transform:translateY(6px)}}@keyframes dr{from{stroke-dashoffset:1}}@keyframes sp{from{transform:rotate(-90deg) scale(.85);opacity:0}}
+.fill{transform-origin:left center;animation:gx .9s cubic-bezier(.2,.8,.2,1) both}
+.gmb i{transform-origin:bottom;animation:gy .9s cubic-bezier(.2,.8,.2,1) both}.gmb i.pj{animation-delay:.5s}
+.dnt svg{animation:sp .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+.card{animation:fi .5s ease-out both}
+.lc polyline.ln{stroke-dasharray:1;stroke-dashoffset:0;animation:dr 1.6s ease-out both}
+.lc .ar{animation:fi 1.2s ease-out .4s both}
+.rib{display:none}
+.pub .rib{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 2px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);overflow:hidden}
+.rib>div{padding:12px 16px;border-inline-start:1px solid rgba(255,255,255,.12)}.rib>div:first-child{border:0}
+.rib .rv{font-size:clamp(22px,3vw,32px);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}.rib .rv small{font-size:.5em;font-weight:500;color:#c9d5f0;margin-inline-start:4px}
+.rib .rk{font-size:12px;color:#9fb2dc;letter-spacing:.06em;margin-top:2px}
+@media(max-width:700px){.pub .rib{grid-template-columns:1fr 1fr}.rib>div:nth-child(3){border-inline-start:0}.rib>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}}
+@media (prefers-reduced-motion:reduce){.fill,.gmb i,.dnt svg,.card,.lc polyline.ln,.lc .ar{animation:none!important}}
 </style>
 <style id="china">
 /* Versión pública: ejecutivo, sencillo. Cabecera azul marino con título chino; cuerpo claro; acento rojo. */
@@ -437,6 +454,17 @@ function hvData() {
   const fs = dia.filter(r => r.cliente === 'TODOS').map(r => r.fecha).sort();
   return {hist_semana: sem, hist_dia: dia, hist_estado: est, hist_hora: hora, hist_paq: (DATA.hist_paq || []).filter(r => inM(r.mes)),
           hist_rango: fs.length ? [fs[0], fs[fs.length-1]] : DATA.hist_rango};
+}
+
+function countUp() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.rib .cu, .fig .v, .xg .v, .gmv').forEach(el => {
+    const n = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null; if (!n) return;
+    const m = n.textContent.match(/^([+\-−]?)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) return;
+    const target = +m[2].replace(/,/g, ''), dec = (m[2].split('.')[1] || '').length, t0 = performance.now(), dur = 900;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      n.textContent = m[1] + (target * e).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + m[3]; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
 }
 function draw() {
   const HV = hvData();
@@ -548,6 +576,11 @@ function draw() {
       + `<div class="dnl">${cs.map(([c,v]) => `<div data-c="${esc(c)}" class="${c === CLI ? 'on' : ''}"><i style="background:${colC(c)}"></i><span>${esc(c)}</span><b>${fmt(v)}</b><span class="p">${fmt(100*v/tot,1)}%</span></div>`).join('')}</div>`;
     $('dn').querySelectorAll('[data-c]').forEach(e => e.onclick = () => { CLI = CLI === e.dataset.c ? 'TODOS' : e.dataset.c; if (!clis.includes(CLI)) CLI = 'TODOS'; draw(); });
   }
+
+  { const HMa = DATA.hist_mes.filter(r => r.cliente === CLI), tot = HMa.reduce((a,r) => a + +r.ordenes, 0), p24 = tot ? HMa.reduce((a,r) => a + r.pct_24h * r.ordenes, 0) / tot : 0;
+    const nCli = new Set(DATA.hist_mes.filter(r => r.cliente !== 'TODOS').map(r => r.cliente)).size, nEst = new Set(DATA.hist_estado.filter(r => r.cliente === CLI).map(r => r.estado)).size;
+    const R = {es:[['Órdenes despachadas','',tot],['Clientes atendidos','',CLI==='TODOS'?nCli:1],['Estados de México','',nEst],['Despachado en 24 h','%',p24]],en:[['Orders shipped','',tot],['Clients served','',CLI==='TODOS'?nCli:1],['Mexican states reached','',nEst],['Shipped within 24 h','%',p24]],zh:[['累计发货订单','单',tot],['服务客户','家',CLI==='TODOS'?nCli:1],['覆盖墨西哥州','个',nEst],['24小时发货率','%',p24]]}[L];
+    $('rib').innerHTML = R.map(([k,u,v]) => `<div><div class="rv"><span class="cu">${fmt(v, u === '%' ? 1 : 0)}</span>${u === '%' ? '%' : u ? `<small>${esc(u)}</small>` : ''}</div><div class="rk">${esc(k)}</div></div>`).join(''); }
   // almacenaje
   $('alm').innerHTML = almD.slice().sort((a,b) => b.m3 - a.m3).map(x => { const q = DATA.almacen.find(y => y.fecha === prevF && y.cliente === x.cliente); const ch = q ? Math.round((x.m3 - q.m3)*100)/100 : null;
     return `<tr class="clk ${CLI !== 'TODOS' && x.cliente === CLI ? 'on' : ''}" data-c="${esc(x.cliente)}"><td>${esc(x.cliente)}</td><td class="n">${fmt(x.skus)}</td><td class="n">${fmt(x.ubicaciones)}</td><td class="n">${fmt(x.piezas)}</td><td class="n"><b>${fmt(x.m3,2)}</b></td><td class="n">${fmt(x.kg,0)}</td><td class="n">${ch == null ? '—' : (ch > 0 ? '+' : ch < 0 ? '−' : '±') + fmt(Math.abs(ch),2)}</td></tr>`; }).join('');
@@ -633,7 +666,9 @@ function draw() {
       const step = Math.ceil(days.length / Math.max(2, Math.floor((W-ml-mr)/70)));
       g += days.map((x,i) => i % step === 0 ? `<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(fd(x.f))}</text>` : '').join('');
       g += days.map((x,i) => `<circle cx="${X(i)}" cy="${Y(x.v)}" r="2.2" fill="var(--mute)" opacity=".55"/>`).join('');
-      g += `<polyline fill="none" stroke="var(--ink)" stroke-width="2.4" points="${days.map((x,i) => X(i)+','+Y(x.a)).join(' ')}"/>`;
+      g = `<defs><linearGradient id="agr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fd6" stop-opacity=".28"/><stop offset="1" stop-color="#2f6fd6" stop-opacity="0"/></linearGradient></defs>` + g;
+      g += `<polygon class="ar" fill="url(#agr)" points="${X(0)},${Y(0)} ${days.map((x,i) => X(i)+','+Y(x.a)).join(' ')} ${X(days.length-1)},${Y(0)}"/>`;
+      g += `<polyline class="ln" pathLength="1" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" points="${days.map((x,i) => X(i)+','+Y(x.a)).join(' ')}"/>`;
       const L1 = days[days.length-1];
       g += `<circle cx="${X(days.length-1)}" cy="${Y(L1.a)}" r="4" fill="var(--ink)"/><text x="${X(days.length-1)-6}" y="${Y(L1.a)-8}" text-anchor="end" style="font-weight:600;fill:var(--ink)">${fmt(L1.a,0)}</text>`;
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}<rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent" class="hit"/></svg><div class="tt" hidden></div>`;
@@ -660,6 +695,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 $('dia').addEventListener('change', e => { F = e.target.value; draw(); });
 $('cli').addEventListener('change', e => { CLI = e.target.value; draw(); });
 $('mes').addEventListener('change', e => { MES = e.target.value; draw(); });
+{ const d0 = draw; draw = function () { d0(); countUp(); }; }
 draw();
 }
 </script>
