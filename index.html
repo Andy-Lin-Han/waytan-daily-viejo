@@ -84,7 +84,7 @@ main{padding:28px 0 48px}
 .card h2{font-size:21px}
 .sub{color:var(--mute);font-size:14px;margin:4px 0 16px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:9px 0}
-@media(max-width:600px){.row{grid-template-columns:5.5em minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:6.8em minmax(0,1fr)}}
 .row .lb{font-size:14px;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track{display:flex;align-items:center;gap:8px}
 .fill{height:26px;border-radius:3px;background:var(--ink);flex:none}
@@ -147,7 +147,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   .tabs button[aria-pressed=true]{color:#1cc0de;font-weight:700}
   .tabs button:focus-visible{outline:2px solid #1cc0de;outline-offset:-4px}
   footer{padding-bottom:12px}
-  .stack tr{padding-block:6px}.stack td{padding:1px 0!important;font-size:14px}
+  .stack tr{padding-block:6px;grid-template-columns:1fr 1fr;column-gap:12px}.stack td{padding:3px 0!important;font-size:14px}.stack td::before{float:none;display:block;width:auto;margin:0;font-size:11px;line-height:1.3}.stack td:first-child{grid-column:1/-1;font-weight:700;padding-inline-start:0!important}.stack td:first-child::before{display:none}
   #sm tr:nth-child(n+9){display:none}
   .ctl label>span{font-size:12px}
 }
@@ -172,7 +172,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <h2><span class="es">Envíos por paquetería</span><span class="en">Shipments by carrier</span><span class="zh">各快递公司发货</span></h2>
       <p class="sub" id="pq-sub"></p>
       <div id="pq-dia"></div>
-      <div class="scroll"><table class="stack" style="margin-top:12px"><thead><tr id="h-paq-th"></tr></thead><tbody id="h-paq-tb"></tbody></table></div>
+      <div class="scroll"><table style="margin-top:12px"><thead><tr id="h-paq-th"></tr></thead><tbody id="h-paq-tb"></tbody></table></div>
     </section>
     <section data-g="hoy" class="op card">
       <h2><span class="es">Carga por surtidor</span><span class="en">Workload by picker</span><span class="zh">拣货员工作量</span></h2>
@@ -526,7 +526,7 @@ function draw() {
     $('h-kp').innerHTML = [[h.ord, fmt(ord)], [MES ? {es:'Órdenes por día (promedio del mes)',en:'Orders per day (month average)',zh:'日均订单（当月）'}[L] : h.ppd, fmt(ppdM,1)], [h.hrs, fmt(hrs,1) + ' ' + h.h], [h.p24, fmt(p24,1) + '%']].map(([k,v]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
     const ms = Math.max(...sem.map(x => +x.ordenes), 1);
     $('h-sem').innerHTML = bars(sem.map(x => ({l:fd(x.semana), v:+x.ordenes, c:'var(--ink)', t:`<b>${fmt(x.ordenes)}</b> ${esc(t.ord)}`})), ms);
-    $('h-lt').innerHTML = bars(sem.map(x => ({l:fd(x.semana), v:+x.horas_prom, c: x.pct_24h >= 95 ? 'var(--ok)' : 'var(--acc)', t:`<b>${fmt(x.horas_prom,1)} ${esc(h.h)}</b> · ${fmt(x.pct_24h,1)}% < 24 h`})), Math.max(...sem.map(x => +x.horas_prom), 1));
+    $('h-lt').innerHTML = bars(sem.map(x => ({l:fd(x.semana), v:+x.horas_prom, c: x.pct_24h >= 95 ? 'var(--ok)' : 'var(--acc)', t:`<b>${fmt(x.horas_prom,1)} h</b> · ${fmt(x.pct_24h,0)}%`})), Math.max(...sem.map(x => +x.horas_prom), 1));
     const es = HV.hist_estado.filter(x => x.cliente === HC).sort((a,b) => b.ordenes - a.ordenes).slice(0,12);
     $('h-est').innerHTML = bars(es.map(x => ({l:x.estado, v:+x.ordenes, c:'var(--acc)', t:`<b>${fmt(x.ordenes)}</b>`})), Math.max(...es.map(x => +x.ordenes), 1));
     const hr = HV.hist_hora.filter(x => x.cliente === HC).sort((a,b) => a.hora - b.hora);
@@ -542,7 +542,7 @@ function draw() {
       const dk = ks.filter(k => dd[k]);
       $('pq-dia').innerHTML = dk.length ? bars(dk.map(k => ({l:lbl(k), v:dd[k], c:PC[k] || 'var(--ink)', t:`<b>${fmt(dd[k])}</b> ${esc(t.ord)} · ${fmt(100*dd[k]/(dt||1),0)}%`})), Math.max(...dk.map(k => dd[k]), 1)) : '<p class="sub">—</p>';
       const ms = [...new Set(PQ.map(x => x.mes))].sort().reverse();
-      const ml = m => { const [y,mm] = m.split('-'); return new Date(Date.UTC(+y, +mm-1, 1)).toLocaleDateString(T[L].loc, {month:'short', year:'numeric', timeZone:'UTC'}); };
+      const ml = m => { const [y,mm] = m.split('-'); return L === 'zh' ? `${+mm}月` : new Date(Date.UTC(+y, +mm-1, 1)).toLocaleDateString(T[L].loc, {month:'short', timeZone:'UTC'}); };
       $('h-paq-th').innerHTML = `<th>${esc({es:'Mes',en:'Month',zh:'月份'}[L])}</th>` + ks.map(k => `<th class="n">${esc(lbl(k))}</th>`).join('');
       $('h-paq-tb').innerHTML = ms.map(m => `<tr><td>${esc(ml(m))}</td>${ks.map(k => { const r = PQ.find(x => x.mes === m && x.paq === k); return `<td class="n">${fmt(r ? +r.ordenes : 0)}</td>`; }).join('')}</tr>`).join('') + `<tr><td><b>${esc({es:'Total',en:'Total',zh:'合计'}[L])}</b></td>${ks.map(k => `<td class="n"><b>${fmt(tt[k])}</b></td>`).join('')}</tr>`;
     }
