@@ -201,7 +201,8 @@ def leer_pedidos(filas):
 
 
 def paq_por_guia(p):
-    g = p["guia"].upper()
+    # El WMS a veces exporta la guía con tabuladores, comillas o espacios alrededor.
+    g = re.sub(r"[^0-9A-Z]", "", p["guia"].upper())
     for regla, nombre in C.PAQ_GUIA:
         if regla == "NUM22":
             if g.isdigit() and len(g) == 22:
