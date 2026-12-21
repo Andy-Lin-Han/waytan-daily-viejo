@@ -163,7 +163,7 @@ fecha,sku,cliente,producto,disponible,salida_diaria_prom,dias_inventario,dias_ba
 2026-12-21,AJO0003-B09-0001,AJO0003,Junxian 8-color storage box in light color,93,0.8,116.2,5
 2026-12-21,AJO0003-B13-0013,AJO0003,1688 transparent dust-proof display cabinet,156,7.0,22.3,5
 2026-12-21,AJO0003-B13-0017,AJO0003,1688 stainless steel soup pot,1311,1.2,1092.5,5
-2026-12-21,AJO0003-B13-0026,AJO0003,1688 electric split spray gun - copper core nozzle - aluminu,65,5.2,12.5,5
+2026-12-21,AJO0003-B13-0026,AJO0003,1688 electric split spray gun - copper core nozzle - aluminu,65,5.0,13.0,5
 2026-12-21,AJO0003-B13-0086,AJO0003,Vacuum tire removal and installation wrench - two-head flat ,74,2.4,30.8,5
 2026-12-21,AJO0003-B13-0088,AJO0003,Portable outdoor power bank - 300W,70,1.2,58.3,5
 2026-12-21,AJO0003-B13-0091,AJO0003,Nail art high-temperature disinfection box,261,5.6,46.6,5
@@ -203,9 +203,9 @@ fecha,sku,cliente,producto,disponible,salida_diaria_prom,dias_inventario,dias_ba
 2026-12-21,WUBEN-WB-G5-YELLOW,WUBEN,G5-Yellow,363,1.2,302.5,5
 2026-12-21,WUBEN-WB-L3-HS,WUBEN,L3-HS,106,0.8,132.5,5
 2026-12-21,WUBEN-WB-L3-LS,WUBEN,L3-LS,66,1.2,55.0,5
-2026-12-21,WUBEN-WB-X1PRO-BS,WUBEN,X1Pro-BS,13,2.4,5.4,5
+2026-12-21,WUBEN-WB-X1PRO-BS,WUBEN,X1Pro-BS,13,2.2,5.9,5
 2026-12-21,WUBEN-WB-X1PRO-HS,WUBEN,X1Pro-HS,16,2.6,6.2,5
-2026-12-21,WUBEN-WB-X2PRO-HS-II,WUBEN,X2Pro+HS（Ⅱ）,1,0.8,1.2,5
+2026-12-21,WUBEN-WB-X2PRO-HS-II,WUBEN,X2Pro+HS（Ⅱ）,1,0.6,1.7,5
 2026-12-21,WUBEN-WB-X4-BLACK,WUBEN,X4-black,190,4.0,47.5,5
 2026-12-21,WUBEN-WB-X4-GREY,WUBEN,X4-grey,331,1.0,331.0,5
 2026-12-21,WUBEN-WB-X4-WHITE,WUBEN,X4-white,137,5.2,26.3,5
