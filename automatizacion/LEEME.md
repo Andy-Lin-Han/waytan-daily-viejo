@@ -24,7 +24,7 @@ Los archivos crudos del WMS (que traen nombres, direcciones y teléfonos de los 
 2. En el WMS, crea un usuario solo para el bot (*Configuración del sistema → Gestión de usuarios*). Dale permisos de consulta y exportación de pedidos, inventario y productos. Así no se usa la cuenta personal de nadie y se puede revocar en cualquier momento.
 3. En GitHub, abre **Settings → Secrets and variables → Actions → New repository secret** y crea:
    - `WMS_USUARIO`: el usuario del bot.
-   - `WMS_CONTRASENA`: su contraseña.
+   - `WMS_CONTRASENA` (o `WMS_PASSWORD`): su contraseña.
 4. En **Settings → Actions → General → Workflow permissions**, elige *Read and write permissions*.
 5. Prueba la primera vez a mano: pestaña **Actions → Actualizar datos del WMS → Run workflow**. Si termina en verde y aparece un commit "Datos DD/MM (automático)", ya quedó.
 

@@ -34,7 +34,7 @@ jobs:
       - name: Descargar del WMS y recalcular
         env:
           WMS_USUARIO: ${{ secrets.WMS_USUARIO }}
-          WMS_CONTRASENA: ${{ secrets.WMS_CONTRASENA }}
+          WMS_CONTRASENA: ${{ secrets.WMS_CONTRASENA || secrets.WMS_PASSWORD }}
           HASTA: ${{ github.event.inputs.hasta }}
         run: |
           if [ -n "$HASTA" ]; then
