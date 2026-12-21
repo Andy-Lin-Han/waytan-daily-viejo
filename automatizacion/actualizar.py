@@ -54,6 +54,8 @@ COLS = {
     "hist_paq_dia": ["fecha", "paq", "ordenes", "cliente"],
     "hist_canal": ["mes", "canal", "ordenes", "cliente"],
     "canceladas": ["fecha", "cliente", "orden", "piezas", "paqueteria"],
+    "conciliacion": ["fecha", "creados_wms_panel", "creados_hora_mexico", "de_dias_anteriores",
+                     "surtidos_despues", "cancelados", "surtidos_dashboard"],
 }
 DIARIAS = ["diario", "canales", "clientes", "skus", "zonas", "paq_dia", "surtidores", "surtidor_zonas"]
 FOTO = ["inventario", "almacen", "sin_movimiento"]  # dependen de la foto del inventario: solo el último día
@@ -124,13 +126,14 @@ def main(argv=None):
     inv = B.leer_inventario(crudo_inv)
     cortados = B.leer_pedidos(crudo_cort)
     ids_cortados = {p["pedido"] for p in cortados}
-    pedidos = [p for p in B.leer_pedidos(crudo_ped) if p["pedido"] not in ids_cortados]
+    pedidos_todos = B.leer_pedidos(crudo_ped)
+    pedidos = [p for p in pedidos_todos if p["pedido"] not in ids_cortados]
     despachados = [p for p in B.leer_pedidos(crudo_desp) if p["pedido"] not in ids_cortados]
     if not inv or not cat:
         sys.exit("El inventario o el catálogo vinieron vacíos; no actualizo nada.")
 
     # Días de surtido a recalcular
-    desde = hasta - timedelta(days=C.DIAS_RECALCULO - 1)
+    desde = max(hasta - timedelta(days=C.DIAS_RECALCULO - 1), C.INICIO_DIARIO)
     por_dia = {}
     for p in pedidos:
         if p["fecha_surtido"] and desde <= p["fecha_surtido"] <= hasta:
@@ -191,7 +194,7 @@ def main(argv=None):
             continue
         cancel[p["pedido"]] = {"fecha": f.isoformat(), "cliente": p["cliente"], "orden": p["pedido"],
                                "piezas": str(sum(q for _, q in p["items"])),
-                               "paqueteria": C.PAQ_DIARIO.get(p["metodo"], "J&T")}
+                               "paqueteria": B.paq_de(p)}
     final["canceladas"] = sorted(cancel.values(), key=lambda r: (r["fecha"], r["cliente"], r["orden"]))
 
     # Histórico completo desde INICIO_HISTORICO hasta 'hasta'
@@ -201,6 +204,23 @@ def main(argv=None):
         final[n] = H[n]
     final["hist_mes"] = H["hist_mes_detalle"]
     final["hist_mes_pub"] = H["hist_mes"]
+
+    # Conciliación WMS (Mi panel) -> dashboard, y controles de coherencia
+    final["conciliacion"] = [{k: str(v) for k, v in r.items()} for r in B.conciliacion(dias, pedidos, cortados, hasta)]
+    conc_previa = [r for r in viejo.get("conciliacion", []) if r.get("fecha") not in fechas_nuevas]
+    final["conciliacion"] = sorted(conc_previa + final["conciliacion"], key=lambda r: r["fecha"])
+    for r in final["conciliacion"]:
+        if r["fecha"] in fechas_nuevas:
+            log("conciliación %s: WMS Mi panel %s | creados hora MX %s | + de días anteriores %s | "
+                "- se surten después %s | - cancelados %s | = dashboard %s" % (
+                    r["fecha"], r["creados_wms_panel"], r["creados_hora_mexico"], r["de_dias_anteriores"],
+                    r["surtidos_despues"], r["cancelados"], r["surtidos_dashboard"]))
+    errores = B.controles({k: v for k, v in final.items()})
+    if errores:
+        for e in errores:
+            log("INCOHERENCIA:", e)
+        sys.exit("Se encontraron %d incoherencias; no se publicó nada." % len(errores))
+    log("controles de coherencia: OK")
 
     # Escribir CSV
     os.makedirs(data_dir, exist_ok=True)

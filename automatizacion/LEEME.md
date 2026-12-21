@@ -12,7 +12,7 @@ Este flujo reemplaza la carga manual de datos. Todos los días a las **8:00 a.m.
    | Inventario | Consulta de inventario → Exportar | Disponible, Wait Out, congelado, ubicaciones, almacenaje |
    | Catálogo | Lista de productos → Exportar | Peso y medidas → chico / mediano / grande, kg, m³ |
 
-3. Recalcula los **últimos 3 días de surtido** (así entran solas las cancelaciones y las órdenes manuales) y todo el histórico.
+3. Recalcula los **últimos 14 días de surtido** (así entran solas las cancelaciones y las órdenes manuales, y todo lo visible sale de la misma fuente) y todo el histórico.
 4. Reescribe `data/*.csv` y el bloque de datos de `index.html` (`const DATA = …`) y de `surtido.html` (`const D = …`), con **las mismas tablas, columnas y nombres** que ya usa la página. El resto del HTML no se toca.
 5. Hace commit y push. GitHub Pages publica la página actualizada.
 
@@ -63,6 +63,26 @@ python -m automatizacion.actualizar --hasta 2026-12-21 --archivos carpeta/
 - **Días de inventario** = disponible ÷ salida diaria promedio de los últimos (hasta) 7 días de surtido.
 
 Al probar con los datos reales del 21/12/2026, las cifras salieron iguales o con diferencias de 1 a 3 unidades contra la carga manual. Esas diferencias vienen de correcciones manuales y de pesos del catálogo contra pesos de la batch. El histórico mensual (órdenes, % en 24 h, horas promedio y días) coincidió exacto.
+
+## Coherencia de los datos
+
+Cada corrida revisa, antes de publicar, que los números cuadren entre sí. Si algo no cuadra, **no publica nada** y la corrida sale en rojo con la lista de incoherencias.
+
+- Total del día = suma de clientes = suma por canal = suma por paquetería = suma por surtidor (órdenes y piezas); piezas = suma por SKU y por zona.
+- Histórico: órdenes del mes = suma de los días = suma por paquetería = suma por canal; TODOS = suma de clientes.
+- Canal y paquetería se calculan igual en la vista diaria y en el histórico (canal por plataforma de venta, paquetería por guía).
+- **Conciliación con el WMS** (`data/conciliacion.csv`, también impresa en el registro de cada corrida):
+
+  | columna | qué es |
+  |---|---|
+  | `creados_wms_panel` | pedidos creados ese día según *Mi panel* del WMS (que usa la hora de China) |
+  | `creados_hora_mexico` | los mismos, contados con la hora de México |
+  | `de_dias_anteriores` | pedidos creados antes y surtidos ese día (p. ej. los del domingo que se surten el lunes) |
+  | `surtidos_despues` | pedidos creados ese día que se surten otro día |
+  | `cancelados` | pedidos cortados (cancelados), que no cuentan |
+  | `surtidos_dashboard` | lo que muestra la página: creados (hora MX) + de días anteriores − se surten después |
+
+  Ejemplo 21/12/2026: *Mi panel* 267 → dashboard 278 (16 pedidos del fin de semana surtidos el lunes, 3 cancelados, y la diferencia de horario China/México).
 
 ## Si algo falla
 

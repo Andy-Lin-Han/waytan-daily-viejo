@@ -18,13 +18,17 @@ ESTADO_DESPACHADO = ["8"]
 # Los pedidos cancelados/interceptados no cambian de estado: el WMS los marca como "Pedidos cortados"
 # (casilla E13 en Exportar pedidos). Se quitan de los conteos y se listan en la tabla "canceladas".
 
+# Primer día de surtido que muestra el dashboard (antes de esa fecha no hay vista diaria).
+INICIO_DIARIO = date(2026, 12, 16)
+
 # Inicio del histórico de despachos (pestaña Histórico del dashboard).
 INICIO_HISTORICO = date(2026, 10, 20)
 
-# Días hacia atrás que se recalculan en cada corrida (para capturar cancelaciones y correcciones).
-DIAS_RECALCULO = 3
+# Días hacia atrás que se recalculan en cada corrida desde el WMS (captura cancelaciones y correcciones,
+# y garantiza que todos los días visibles vengan de la misma fuente).
+DIAS_RECALCULO = 14
 # Ventana de creación de pedidos que se descarga para cubrir esos días de surtido.
-DIAS_VENTANA_PEDIDOS = 10
+DIAS_VENTANA_PEDIDOS = 21
 
 # Clientes de prueba que no deben aparecer en el dashboard.
 CLIENTES_EXCLUIDOS = {"TESTWT"}
@@ -58,7 +62,10 @@ def roles(dia):
     return {ch: "CHICOS_MEDIANOS", gr: "GRANDES", ENCARGADO: "MULTI"}
 
 # --- Nombres de canal y paquetería ------------------------------------------
-# Vista diaria: por método de entrega (igual que el dashboard actual).
+# El canal y la paquetería se calculan IGUAL en la vista diaria y en el histórico:
+#   canal = plataforma de venta (si es OTHER, por método de entrega)
+#   paquetería = prefijo de la guía (si aún no hay guía, por método de entrega)
+# Las tablas CANAL_DIARIO / PAQ_DIARIO solo se usan como respaldo cuando falta la guía.
 CANAL_DIARIO = {
     "TEMU_DROP_SHIPPING": "TEMU",
     "TK_DROP_SHIPPING": "TikTok",

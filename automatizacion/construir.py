@@ -200,6 +200,14 @@ def leer_pedidos(filas):
     return out
 
 
+def canal_de(p):
+    return canal_hist(p)
+
+
+def paq_de(p):
+    return paq_por_guia(p) if p["guia"].strip() else C.PAQ_DIARIO.get(p["metodo"], "J&T")
+
+
 def paq_por_guia(p):
     # El WMS a veces exporta la guía con tabuladores, comillas o espacios alrededor.
     g = re.sub(r"[^0-9A-Z]", "", p["guia"].upper())
@@ -304,9 +312,9 @@ def tablas_dia(fecha, pedidos, cat, inv, ubic_previas, pendientes_sku):
                 multi_p += pz_o
             kg_tot += kg_o
             m3_tot += m3_o
-            canal[C.CANAL_DIARIO.get(p["metodo"], p["metodo"])][0] += 1
-            canal[C.CANAL_DIARIO.get(p["metodo"], p["metodo"])][1] += pz_o
-            paq[C.PAQ_DIARIO.get(p["metodo"], "J&T")] += 1
+            canal[canal_de(p)][0] += 1
+            canal[canal_de(p)][1] += pz_o
+            paq[paq_de(p)] += 1
             if p["t_pedido"] and p["t_impresion"]:
                 d = (p["t_impresion"] - p["t_pedido"]).total_seconds() / 86400
                 antig.append(max(d, 0))
@@ -469,10 +477,10 @@ def tablas_historico(despachados, hasta):
             inc[m] += 1 if p["incidencia"] else 0
             if p["t_empaque"]:
                 hora[(p["t_empaque"].strftime("%Y-%m"), p["t_empaque"].hour)] += 1
-            pq = paq_por_guia(p)
+            pq = paq_de(p)
             paq[(m, pq)] += 1
             paqd[(d.isoformat(), pq)] += 1
-            canal[(m, canal_hist(p))] += 1
+            canal[(m, canal_de(p))] += 1
             if p["estado"]:
                 est[(m, p["estado"])] += 1
         for k in sorted(dia):
@@ -560,3 +568,97 @@ def reemplazar_bloque(html, nombre, objeto):
         raise RuntimeError("No encontré 'const %s = {...};' en el HTML." % nombre)
     js = json.dumps(objeto, ensure_ascii=False)
     return patron.sub(lambda m: m.group(1) + js + ";\n", html, count=1)
+
+
+# --------------------------------------------------------------------------
+# conciliación y controles de coherencia
+# --------------------------------------------------------------------------
+
+def conciliacion(dias, pedidos_todos, cortados, hasta):
+    """Explica, día por día, cómo se pasa de 'pedidos creados' (lo que muestra Mi panel del WMS)
+    a 'pedidos surtidos' (lo que muestra el dashboard)."""
+    filas = []
+    for d in dias:
+        sur = [p for p in pedidos_todos if p["fecha_surtido"] == d]
+        cre_mx = [p for p in pedidos_todos if p["t_pedido"] and p["t_pedido"].date() == d]
+        cre_cn = [p for p in pedidos_todos + cortados
+                  if p["t_pedido"] and (p["t_pedido"] + timedelta(hours=14)).date() == d]
+        previos = [p for p in sur if p["t_pedido"] and p["t_pedido"].date() < d]
+        para_despues = [p for p in cre_mx if not p["fecha_surtido"] or p["fecha_surtido"] > d]
+        canc = [p for p in cortados if p["fecha_surtido"] == d]
+        filas.append({
+            "fecha": d.isoformat(),
+            "creados_wms_panel": len(cre_cn),
+            "creados_hora_mexico": len(cre_mx),
+            "de_dias_anteriores": len(previos),
+            "surtidos_despues": len(para_despues),
+            "cancelados": len(canc),
+            "surtidos_dashboard": len(sur),
+        })
+    return filas
+
+
+def controles(final):
+    """Devuelve una lista de incoherencias. Si hay alguna, no se publica nada."""
+    err = []
+
+    def suma(filas, llave, campo, filtro=lambda r: True):
+        out = Counter()
+        for r in filas:
+            if filtro(r):
+                out[tuple(r[k] for k in llave)] += num(r[campo])
+        return out
+
+    d = final["diario"]
+    tot = {(r["fecha"]): r for r in d if r["cliente"] == TODOS}
+    por_cli = suma(d, ["fecha"], "ordenes", lambda r: r["cliente"] != TODOS)
+    pz_cli = suma(d, ["fecha"], "piezas", lambda r: r["cliente"] != TODOS)
+    for f, r in tot.items():
+        if num(r["ordenes"]) != por_cli[(f,)]:
+            err.append("%s: órdenes TODOS (%s) ≠ suma de clientes (%d)" % (f, r["ordenes"], por_cli[(f,)]))
+        if num(r["piezas"]) != pz_cli[(f,)]:
+            err.append("%s: piezas TODOS (%s) ≠ suma de clientes (%d)" % (f, r["piezas"], pz_cli[(f,)]))
+    can_o = suma(final["canales"], ["fecha", "cliente"], "ordenes")
+    can_p = suma(final["canales"], ["fecha", "cliente"], "piezas")
+    paq_o = suma(final["paq_dia"], ["fecha", "cliente"], "ordenes")
+    sur_o = suma(final["surtidores"], ["fecha", "cliente"], "ordenes")
+    sur_p = suma(final["surtidores"], ["fecha", "cliente"], "piezas")
+    zon_p = suma(final["zonas"], ["fecha", "cliente"], "piezas")
+    sku_p = suma(final["skus"], ["fecha"], "piezas")
+    for r in d:
+        k = (r["fecha"], r["cliente"])
+        o, pz = num(r["ordenes"]), num(r["piezas"])
+        for nombre, val in (("canales", can_o[k]), ("paqueterías", paq_o[k]), ("surtidores", sur_o[k])):
+            if k in can_o and val != o:
+                err.append("%s %s: órdenes del día (%d) ≠ suma por %s (%d)" % (k[0], k[1], o, nombre, val))
+        for nombre, val in (("canales", can_p[k]), ("surtidores", sur_p[k]), ("zonas", zon_p[k])):
+            if k in can_p and val != pz:
+                err.append("%s %s: piezas del día (%d) ≠ suma por %s (%d)" % (k[0], k[1], pz, nombre, val))
+        if r["cliente"] == TODOS and (r["fecha"],) in sku_p and sku_p[(r["fecha"],)] != pz:
+            err.append("%s: piezas del día (%d) ≠ suma por SKU (%d)" % (r["fecha"], pz, sku_p[(r["fecha"],)]))
+    # histórico: el mes cuadra con los días, las paqueterías y los canales; TODOS = suma de clientes
+    hm = suma(final["hist_mes"], ["mes", "cliente"], "ordenes")
+    hd = Counter()
+    for r in final["hist_dia"]:
+        hd[(r["fecha"][:7], r["cliente"])] += num(r["ordenes"])
+    hp = suma(final["hist_paq"], ["mes", "cliente"], "ordenes")
+    hc = suma(final["hist_canal"], ["mes", "cliente"], "ordenes")
+    for k, v in hm.items():
+        for nombre, otro in (("días", hd), ("paqueterías", hp), ("canales", hc)):
+            if otro[k] != v:
+                err.append("Histórico %s %s: órdenes del mes (%d) ≠ suma por %s (%d)" % (k[0], k[1], v, nombre, otro[k]))
+    meses = {k[0] for k in hm}
+    for m in meses:
+        t = hm[(m, TODOS)]
+        c = sum(v for (mm, cli), v in hm.items() if mm == m and cli != TODOS)
+        if t != c:
+            err.append("Histórico %s: TODOS (%d) ≠ suma de clientes (%d)" % (m, t, c))
+    # la conciliación cuadra: creados (hora MX) - se surten después + de días anteriores = surtidos
+    for r in final.get("conciliacion", []):
+        a = num(r["creados_hora_mexico"]) - num(r["surtidos_despues"]) + num(r["de_dias_anteriores"])
+        if a != num(r["surtidos_dashboard"]):
+            err.append("%s: la conciliación no cuadra (%d ≠ %s)" % (r["fecha"], a, r["surtidos_dashboard"]))
+        t = tot.get(r["fecha"])
+        if t and num(t["ordenes"]) != num(r["surtidos_dashboard"]):
+            err.append("%s: conciliación (%s) ≠ órdenes del día (%s)" % (r["fecha"], r["surtidos_dashboard"], t["ordenes"]))
+    return err
