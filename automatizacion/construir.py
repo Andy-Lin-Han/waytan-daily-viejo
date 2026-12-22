@@ -562,6 +562,14 @@ def tipar(filas):
     return [{k: a_json(v) for k, v in f.items()} for f in filas]
 
 
+def bloque(html, nombre):
+    """Texto JSON de 'const NOMBRE = {...};' tal como está en el HTML."""
+    m = re.search(r"const %s = (\{.*?\});\n" % re.escape(nombre), html, re.S)
+    if not m:
+        raise RuntimeError("No encontré 'const %s = {...};' en el HTML." % nombre)
+    return m.group(1)
+
+
 def reemplazar_bloque(html, nombre, objeto):
     patron = re.compile(r"(const %s = )\{.*?\};\n" % re.escape(nombre), re.S)
     if not patron.search(html):

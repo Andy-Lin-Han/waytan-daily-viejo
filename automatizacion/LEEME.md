@@ -1,22 +1,18 @@
 # Actualización automática desde el WMS (Yicang)
 
-Este flujo reemplaza la carga manual de datos. Todos los días a las **8:00 a.m. (hora del centro de México)**, GitHub Actions:
+El dashboard se actualiza solo **cada 15 minutos** con datos del WMS (`wt.wms.yunwms.com`), en tres etapas con chequeo cada una. Si una etapa falla, no se publica nada roto y la corrida sale en rojo.
 
-1. Inicia sesión en el WMS (`wt.wms.yunwms.com`).
-2. Descarga cuatro exportaciones, las mismas que se sacan a mano desde la interfaz:
+| Etapa | Qué hace | Chequeo |
+|---|---|---|
+| 1 · Descarga | Inicia sesión y baja pedidos, cancelados (*pedidos cortados*), inventario y catálogo. La corrida completa también baja todos los despachos desde el 20/10/2026. | La sesión entra, vienen todas las columnas esperadas, el inventario no se redujo a menos de la mitad y el histórico no se encogió. |
+| 2 · Procesamiento | Recalcula las tablas de la página (`data/*.csv`) y el bloque de datos de `index.html` y `surtido.html`. | Todo cuadra (día = clientes = canales = paqueterías = surtidores = zonas = SKUs; mes = días) y concilia con *Mi panel* del WMS (`data/conciliacion.csv`). |
+| 3 · Publicación | Publica la página en GitHub Pages. | Descarga la página pública y confirma que sirve exactamente los datos recién generados (huella SHA-256 en `data/estado.json`). |
 
-   | Exportación | Pantalla del WMS | Para qué sirve |
-   |---|---|---|
-   | Pedidos de los últimos 10 días (estados Presentado → Ya despachado) | Exportar pedidos → Exportar datos del pedido (horizontal, con SKU) | Resumen diario, canales, paquetería, SKUs, zonas, surtidores |
-   | Pedidos despachados desde el 20/10/2026 | Exportar pedidos, filtrando por *Tiempo de envío* | Pestaña Histórico |
-   | Inventario | Consulta de inventario → Exportar | Disponible, Wait Out, congelado, ubicaciones, almacenaje |
-   | Catálogo | Lista de productos → Exportar | Peso y medidas → chico / mediano / grande, kg, m³ |
+**Dos tipos de corrida:**
+- **Rápida** (cada 15 min): hoy y ayer. Publica directo, sin commits.
+- **Completa** (7:45 a.m.): últimos 14 días e histórico completo. Guarda los datos en el repo (commit "Datos DD/MM (automático)").
 
-3. Recalcula los **últimos 14 días de surtido** (así entran solas las cancelaciones y las órdenes manuales, y todo lo visible sale de la misma fuente) y todo el histórico.
-4. Reescribe `data/*.csv` y el bloque de datos de `index.html` (`const DATA = …`) y de `surtido.html` (`const D = …`), con **las mismas tablas, columnas y nombres** que ya usa la página. El resto del HTML no se toca.
-5. Hace commit y push. GitHub Pages publica la página actualizada.
-
-Los archivos crudos del WMS (que traen nombres, direcciones y teléfonos de los destinatarios) **no se guardan en el repositorio**. Solo se publican los totales.
+El reloj es **cron-job.org** (gratis), que arranca el workflow por la API de GitHub. El horario propio de GitHub queda solo como respaldo de la corrida completa, porque se retrasa horas. Una tarea programada de Claude revisa cada hora que la última publicación sea reciente y avisa si algo falló.
 
 ## Instalación (una sola vez)
 

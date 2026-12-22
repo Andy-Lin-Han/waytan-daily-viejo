@@ -1,50 +1,66 @@
 name: Actualizar datos del WMS
 
+# Lo arranca un reloj externo (cron-job.org) por la API de GitHub:
+#   - cada 15 minutos con modo=rapido (hoy y ayer, publica directo)
+#   - a las 7:45 a.m. con modo=completo (14 días + histórico, guarda en el repo)
+# El horario de GitHub queda solo como respaldo de la corrida completa (su reloj puede retrasarse horas).
 on:
-  schedule:
-    # Respaldo: 13:52 UTC = 7:52 a.m. México. La corrida principal la arranca una tarea programada
-    # de Claude a las 7:45 a.m.; si por algo no llega, GitHub intenta esta (su reloj puede retrasarse).
-    - cron: "52 13 * * *"
   workflow_dispatch:
     inputs:
+      modo:
+        description: "rapido (hoy y ayer) o completo (14 días + histórico)"
+        type: choice
+        options: [completo, rapido]
+        default: completo
       hasta:
-        description: "Último día de surtido a reportar (AAAA-MM-DD). Vacío = ayer."
+        description: "Último día de surtido (AAAA-MM-DD). Vacío = automático."
         required: false
+  schedule:
+    - cron: "52 13 * * *" # respaldo: 7:52 a.m. México, modo completo
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: actualizar-datos
   cancel-in-progress: false
 
 jobs:
-  actualizar:
+  procesar:
+    name: 1-2 · Descarga y procesamiento
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      huella: ${{ steps.correr.outputs.huella }}
+      generado: ${{ steps.correr.outputs.generado }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: automatizacion/requirements.txt
 
       - name: Instalar dependencias
         run: pip install -r automatizacion/requirements.txt
 
-      - name: Descargar del WMS y recalcular
+      - name: Descargar del WMS, recalcular y revisar coherencia
+        id: correr
         env:
           WMS_USUARIO: ${{ secrets.WMS_USUARIO }}
           WMS_CONTRASENA: ${{ secrets.WMS_CONTRASENA || secrets.WMS_PASSWORD }}
+          MODO: ${{ github.event.inputs.modo || 'completo' }}
           HASTA: ${{ github.event.inputs.hasta }}
         run: |
-          if [ -n "$HASTA" ]; then
-            python -m automatizacion.actualizar --hasta "$HASTA"
-          else
-            python -m automatizacion.actualizar
-          fi
+          ARGS="--modo $MODO"
+          if [ -n "$HASTA" ]; then ARGS="$ARGS --hasta $HASTA"; fi
+          python -m automatizacion.actualizar $ARGS
 
-      - name: Publicar cambios
+      - name: Guardar datos en el repo (solo corrida completa)
+        if: ${{ (github.event.inputs.modo || 'completo') == 'completo' }}
         run: |
           git config user.name "waytan-bot"
           git config user.email "waytan-bot@users.noreply.github.com"
@@ -55,3 +71,40 @@ jobs:
             git commit -m "Datos $(TZ=America/Mexico_City date -d yesterday +%d/%m) (automático)"
             git push
           fi
+
+      - name: Preparar sitio
+        run: |
+          mkdir -p _site
+          cp -r index.html surtido.html data _site/
+          for f in ubicaciones.html manifest.json *.png .nojekyll; do [ -e "$f" ] && cp -r "$f" _site/ || true; done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    name: 3 · Publicación
+    needs: procesar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  verificar:
+    name: 4 · Verificar página pública
+    needs: [procesar, publicar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: La página sirve los datos recién generados
+        run: python -m automatizacion.verificar --url "${{ needs.publicar.outputs.url }}" --huella "${{ needs.procesar.outputs.huella }}"

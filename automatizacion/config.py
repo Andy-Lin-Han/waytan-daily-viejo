@@ -30,6 +30,20 @@ DIAS_RECALCULO = 14
 # Ventana de creación de pedidos que se descarga para cubrir esos días de surtido.
 DIAS_VENTANA_PEDIDOS = 21
 
+# Corrida rápida (cada 15 min): solo hoy y ayer, sin volver a bajar el histórico.
+DIAS_RECALCULO_RAPIDO = 2
+DIAS_VENTANA_RAPIDO = 5
+
+# Chequeos de la descarga: si una exportación trae mucho menos que la vez anterior, algo anda mal.
+MIN_PROPORCION_INVENTARIO = 0.5   # SKUs en inventario vs. la última foto
+MIN_PROPORCION_HISTORICO = 0.95   # el histórico de despachos no puede encogerse
+
+COLUMNAS_PEDIDOS = ["Número de pedido", "Código del cliente", "SKU", "Número de orden de picking", "Fecha de pedido",
+                    "Método de entrega", "Plataforma", "Estado del pedido", "Número de seguimiento", "Tipo de retiro"]
+COLUMNAS_INVENTARIO = ["Customer Code", "Product Code", "Number available", "Number for outbound", "Frozen Qty.",
+                       "Product Location"]
+COLUMNAS_CATALOGO = ["Length", "Width", "Height", "Weight"]
+
 # Clientes de prueba que no deben aparecer en el dashboard.
 CLIENTES_EXCLUIDOS = {"TESTWT"}
 
