@@ -23,6 +23,20 @@ class ErrorWMS(RuntimeError):
     pass
 
 
+def leer_csv_texto(texto):
+    """CSV -> lista de dict. Si un encabezado se repite, la primera columna conserva el nombre
+    y las siguientes se renombran "nombre (2)", "nombre (3)"... (csv.DictReader se quedaría con la última)."""
+    filas = list(csv.reader(io.StringIO(texto)))
+    if not filas:
+        return []
+    enc, vistos = [], {}
+    for h in filas[0]:
+        h = h.strip()
+        vistos[h] = vistos.get(h, 0) + 1
+        enc.append(h if vistos[h] == 1 else "%s (%d)" % (h, vistos[h]))
+    return [dict(zip(enc, f)) for f in filas[1:] if any(c.strip() for c in f)]
+
+
 class WMS:
     def __init__(self, usuario, contrasena, url=config.WMS_URL):
         self.url = url.rstrip("/")
@@ -119,14 +133,14 @@ class WMS:
                 ("_file_type", "csv"),
             ],
         )
-        filas = list(csv.DictReader(io.StringIO(self._texto(r))))
+        filas = leer_csv_texto(self._texto(r))
         if "SKU" not in (filas[0] if filas else {"SKU": 1}):
             raise ErrorWMS("La exportación de pedidos no trae la columna SKU (¿cambió el idioma de la cuenta?).")
         return filas
 
     def inventario(self):
         r = self._post(ENC_INVENTARIO, {})
-        return list(csv.DictReader(io.StringIO(self._texto(r))))
+        return leer_csv_texto(self._texto(r))
 
     def productos(self):
         """Catálogo con peso y medidas (archivo .xlsx)."""

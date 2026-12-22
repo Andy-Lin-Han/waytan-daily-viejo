@@ -73,9 +73,11 @@ def log(*a):
 def descargar(hasta, archivos=None):
     """Devuelve (pedidos, despachados, cortados, inventario, catalogo) como listas de dict crudas."""
     if archivos:
+        from .wms import leer_csv_texto
+
         def csvf(n):
             with open(os.path.join(archivos, n), encoding="utf-8-sig") as f:
-                return list(csv.DictReader(f))
+                return leer_csv_texto(f.read())
         import openpyxl
         ws = openpyxl.load_workbook(os.path.join(archivos, "catalogo.xlsx"), read_only=True).active
         filas = list(ws.iter_rows(values_only=True))
@@ -102,6 +104,10 @@ def descargar(hasta, archivos=None):
     despachados = w.pedidos(C.ESTADO_DESPACHADO, "shipTime", wms(datetime.combine(C.INICIO_HISTORICO, time(0))),
                             ahora_wms)
     log("despachados:", len(despachados))
+    if despachados:
+        cols = [k for k in despachados[0] if "seguimiento" in k.lower()]
+        con_guia = {k: sum(1 for p in despachados if (p.get(k) or "").strip()) for k in cols}
+        log("columnas de guía:", con_guia)
     inventario = w.inventario()
     log("inventario:", len(inventario))
     catalogo = w.productos()
