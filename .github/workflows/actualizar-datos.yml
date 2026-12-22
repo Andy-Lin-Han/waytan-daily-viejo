@@ -2,10 +2,9 @@ name: Actualizar datos del WMS
 
 on:
   schedule:
-    # 14:00 UTC = 8:00 a.m. hora del centro de México (México ya no cambia de horario).
-    - cron: "0 14 * * *"
-    # Prueba única: hoy 21/12 a la 1:30 p.m. de México (19:30 UTC). Se puede borrar después.
-    - cron: "30 19 21 12 *"
+    # Respaldo: 13:52 UTC = 7:52 a.m. México. La corrida principal la arranca una tarea programada
+    # de Claude a las 7:45 a.m.; si por algo no llega, GitHub intenta esta (su reloj puede retrasarse).
+    - cron: "52 13 * * *"
   workflow_dispatch:
     inputs:
       hasta:
