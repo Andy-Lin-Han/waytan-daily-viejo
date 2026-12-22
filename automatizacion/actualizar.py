@@ -108,14 +108,6 @@ def descargar(hasta, archivos=None):
         cols = [k for k in despachados[0] if "seguimiento" in k.lower()]
         con_guia = {k: sum(1 for p in despachados if (p.get(k) or "").strip()) for k in cols}
         log("columnas de guía:", con_guia)
-        import re as _re
-        formas = Counter()
-        for p in despachados:
-            g = p.get("Número de seguimiento") or ""
-            forma = _re.sub(r"[0-9]", "9", _re.sub(r"[A-Za-z]", "A", g))
-            formas[(p.get("Código del cliente"), p.get("Plataforma"), repr(forma[:3]) + "…" + repr(forma[-3:]), len(g))] += 1
-        for k, n in formas.most_common(8):
-            log("forma de guía:", k, n)
     inventario = w.inventario()
     log("inventario:", len(inventario))
     catalogo = w.productos()
