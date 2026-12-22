@@ -267,7 +267,12 @@ def main(argv=None):
             final[n] = viejo[n]
 
     # Órdenes canceladas (pedidos cortados): se agregan a las ya registradas, una fila por orden.
-    cancel = {r["orden"]: r for r in viejo["canceladas"]}
+    # Si una orden que estaba cortada ya no lo está en el WMS (vuelve a contarse como pedido), sale de la lista.
+    vigentes = {p["pedido"] for p in pedidos}
+    cancel = {r["orden"]: r for r in viejo["canceladas"] if r["orden"] not in vigentes}
+    quitadas = [r["orden"] for r in viejo["canceladas"] if r["orden"] in vigentes]
+    if quitadas:
+        log("órdenes que ya no están canceladas en el WMS:", ", ".join(quitadas))
     for p in cortados:
         f = p["fecha_surtido"] or (p["t_pedido"].date() if p["t_pedido"] else None)
         if not f or f > hasta:

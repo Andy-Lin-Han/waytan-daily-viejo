@@ -661,6 +661,8 @@ def controles(final):
         c = sum(v for (mm, cli), v in hm.items() if mm == m and cli != TODOS)
         if t != c:
             err.append("Histórico %s: TODOS (%d) ≠ suma de clientes (%d)" % (m, t, c))
+    # una orden no puede estar a la vez en canceladas y en los conteos del día
+    # (se revisa en actualizar.py con los números de pedido; aquí solo el total de canceladas por día)
     # la conciliación cuadra: creados (hora MX) - se surten después + de días anteriores = surtidos
     for r in final.get("conciliacion", []):
         a = num(r["creados_hora_mexico"]) - num(r["surtidos_despues"]) + num(r["de_dias_anteriores"])
