@@ -212,8 +212,8 @@ def paq_por_guia(p):
     # El WMS a veces exporta la guía con tabuladores, comillas o espacios alrededor.
     g = re.sub(r"[^0-9A-Z]", "", p["guia"].upper())
     for regla, nombre in C.PAQ_GUIA:
-        if regla == "NUM22":
-            if g.isdigit() and len(g) == 22:
+        if regla == "NUM":
+            if g.isdigit() and len(g) >= 15:
                 return nombre
         elif g.startswith(regla):
             return nombre

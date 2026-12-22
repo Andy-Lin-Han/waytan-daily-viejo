@@ -102,7 +102,7 @@ PAQ_GUIA = [  # (prefijo o regla, nombre)
     ("JMX", "J&T"),
     ("IM", "iMile"),
     ("MEL", "Mercado Libre"),
-    ("NUM22", "Estafeta"),  # guía de 22 dígitos
+    ("NUM", "Estafeta"),  # guía solo con números (misma definición que la página)
 ]
 PAQ_GUIA_DEFAULT = {"MERCADO_DROP_SHIPPING": "Mercado Libre"}
 
