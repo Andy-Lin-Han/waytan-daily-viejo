@@ -1,15 +1,15 @@
 {
- "generado": "2026-12-24 13:42:11",
+ "generado": "2026-12-25 13:29:02",
  "modo": "completo",
- "hasta": "2026-12-23",
- "commit": "784480d868b22e1f8280508e604e2c3721178db1",
+ "hasta": "2026-12-24",
+ "commit": "35ae758c9b7650ac8cb3106b7ac32a04df4e1c66",
  "etapas": {
   "descarga": {
    "ok": true,
-   "pedidos": 3136,
+   "pedidos": 3042,
    "cancelados": 0,
-   "inventario": 109,
-   "catalogo": 148,
+   "inventario": 110,
+   "catalogo": 149,
    "despachados": 4820
   },
   "procesamiento": {
@@ -21,7 +21,8 @@
     "2026-12-19",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "conciliacion": [
     {
@@ -86,9 +87,18 @@
      "surtidos_despues": "10",
      "cancelados": "0",
      "surtidos_dashboard": "145"
+    },
+    {
+     "fecha": "2026-12-24",
+     "creados_wms_panel": "115",
+     "creados_hora_mexico": "111",
+     "de_dias_anteriores": "10",
+     "surtidos_despues": "5",
+     "cancelados": "0",
+     "surtidos_dashboard": "116"
     }
    ]
   }
  },
- "huella_datos": "3d51c21d60303b5bfe0b749e126386373e0eac2114b745d7126c64d5d0a63c3a"
+ "huella_datos": "c4d108e177367600590faca2e9f6fecd3812f0df9de6668b23a0ebb5d4ee2369"
 }
